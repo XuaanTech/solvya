@@ -1,5 +1,6 @@
 # Dependencies
 node_modules/
+<<<<<<< HEAD
 .pnp
 .pnp.js
 
@@ -21,10 +22,21 @@ build/
 *.swo
 .DS_Store
 Thumbs.db
+=======
+
+# Build output
+dist/
+.astro/
+
+# Environment variables
+.env
+.env.*
+>>>>>>> aa2cc7bc2420afdee6c33280cb04c395f1bfe879
 
 # Logs
 *.log
 npm-debug.log*
+<<<<<<< HEAD
 yarn-debug.log*
 yarn-error.log*
 
@@ -32,3 +44,17 @@ yarn-error.log*
 *.zip
 coverage/
 .astro/
+
+# Documentos de trabajo internos (no subir a repositorio público)
+*.pdf
+
+# Índice de búsqueda generado (se regenera en el build)
+public/search-index.json
+=======
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+>>>>>>> aa2cc7bc2420afdee6c33280cb04c395f1bfe879

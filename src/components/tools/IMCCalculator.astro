@@ -1,0 +1,182 @@
+---
+import { langText } from '../../lib/i18n';
+const es = 'es';
+---
+<div class="tool-widget" data-widget="imc" aria-busy="false">
+  <form class="tool-widget__form" data-calc-form novalidate>
+    <div class="tool-widget__grid tool-widget__grid--2">
+      <div class="tool-widget__field">
+        <label class="tool-widget__label" for="imc-peso" data-i18n="calc.weight">{langText(es, 'calc.weight')}</label>
+        <div class="tool-widget__control">
+          <span class="tool-widget__adorn tool-widget__adorn--left">kg</span>
+          <input id="imc-peso" class="tool-widget__input" type="text" inputmode="decimal" autocomplete="off" value="70" data-field="peso" aria-required="true" />
+        </div>
+        <p class="tool-widget__field-hint" hidden data-val="peso-hint">{langText(es, 'calc.unitHint')}</p>
+      </div>
+      <div class="tool-widget__field">
+        <label class="tool-widget__label" for="imc-altura" data-i18n="calc.height">{langText(es, 'calc.height')}</label>
+        <div class="tool-widget__control">
+          <span class="tool-widget__adorn tool-widget__adorn--left">cm</span>
+          <input id="imc-altura" class="tool-widget__input" type="text" inputmode="decimal" autocomplete="off" value="175" data-field="altura" aria-required="true" />
+        </div>
+        <p class="tool-widget__field-hint" hidden data-val="altura-hint">{langText(es, 'calc.unitHint')}</p>
+      </div>
+    </div>
+    <div class="tool-widget__actions">
+      <button type="submit" class="btn btn--primary" data-i18n="calc.calculate">{langText(es, 'calc.calculate')}</button>
+      <button type="button" class="btn btn--ghost" data-reset data-i18n="calc.reset">{langText(es, 'calc.reset')}</button>
+    </div>
+    <p class="tool-widget__error" data-error hidden data-i18n="calc.invalid">
+      <span data-lang-region="es">{langText(es, 'calc.invalid')}</span>
+      <span data-lang-region="en" hidden>{langText('en', 'calc.invalid')}</span>
+      <span data-val="error-detail" hidden></span>
+    </p>
+  </form>
+
+  <div class="tool-widget__loading" data-loading hidden>
+    <span class="tool-widget__loading-text" data-i18n="ui.calculating">{langText(es, 'ui.calculating')}</span>
+  </div>
+
+  <div class="tool-widget__result" data-result hidden aria-live="polite" aria-atomic="true">
+    <p class="tool-widget__error" data-error hidden data-i18n="calc.invalid">
+      <span data-lang-region="es">{langText(es, 'calc.invalid')}</span>
+      <span data-lang-region="en" hidden>{langText('en', 'calc.invalid')}</span>
+    </p>
+    <div class="result-stats">
+      <div class="result-stat">
+        <span class="result-stat__label" data-i18n="calc.imc">IMC</span>
+        <strong class="result-stat__value" data-val="imc">—</strong>
+      </div>
+      <div class="result-stat">
+        <span class="result-stat__label" data-i18n="calc.classification">Clasificación</span>
+        <strong class="result-stat__value">
+          <span data-val="cat-es" data-lang-region="es"></span>
+          <span data-val="cat-en" data-lang-region="en" hidden></span>
+        </strong>
+      </div>
+      <div class="result-stat">
+        <span class="result-stat__label" data-i18n="calc.healthyRange">Rango saludable</span>
+        <strong class="result-stat__value" data-val="rango">—</strong>
+      </div>
+    </div>
+    <p class="tool-widget__note">
+      <span data-val="imcnote-es" data-lang-region="es">{langText(es, 'calc.imcNote')}</span>
+      <span data-val="imcnote-en" data-lang-region="en" hidden>{langText('en', 'calc.imcNote')}</span>
+    </p>
+  </div>
+</div>
+
+<script>
+  import { imc, clasificarImcKey, rangoSaludablePeso } from '../../lib/health-calc.js';
+  import { parseDecimal, formatEs } from '../../lib/format.js';
+  import { applyLang, textOf, currentLang } from '../../i18n.js';
+  import { trackToolComplete, trackToolError } from '../../lib/analytics.js';
+
+  const root = document.querySelector('[data-widget="imc"]');
+  if (root) {
+    const form = root.querySelector('[data-calc-form]');
+    const result = root.querySelector('[data-result]');
+    const error = root.querySelector('[data-error]');
+    const errorDetail = root.querySelector('[data-val="error-detail"]');
+    const loading = root.querySelector('[data-loading]');
+    const fields = {
+      peso: root.querySelector('[data-field="peso"]'),
+      altura: root.querySelector('[data-field="altura"]'),
+    };
+    const val = {
+      imc: root.querySelector('[data-val="imc"]'),
+      rango: root.querySelector('[data-val="rango"]'),
+      catEs: root.querySelector('[data-val="cat-es"]'),
+      catEn: root.querySelector('[data-val="cat-en"]'),
+      imcNoteEs: root.querySelector('[data-val="imcnote-es"]'),
+      imcNoteEn: root.querySelector('[data-val="imcnote-en"]'),
+    };
+
+    function setBusy(busy) {
+      root.setAttribute('aria-busy', String(busy));
+      if (loading) loading.hidden = !busy;
+      if (result) result.hidden = result.hidden || busy;
+      if (error) error.hidden = true;
+    }
+
+    function showError(messageKey, detail = '') {
+      setBusy(false);
+      if (error) {
+        error.hidden = false;
+        const esNode = error.querySelector('[data-lang-region="es"]');
+        const enNode = error.querySelector('[data-lang-region="en"]');
+        if (esNode) esNode.textContent = textOf('es', messageKey);
+        if (enNode) enNode.textContent = textOf('en', messageKey);
+      }
+      if (errorDetail && detail) {
+        errorDetail.textContent = detail;
+        errorDetail.hidden = false;
+      }
+      if (result) result.hidden = true;
+      // No borramos las entradas del usuario: solo se limpian si el usuario pulsa Restablecer.
+    }
+
+    function compute() {
+      setBusy(true);
+      // Pequeña pausa para que el estado de carga sea perceptible en dispositivos rápidos.
+      setTimeout(() => {
+        try {
+          const peso = parseDecimal(fields.peso.value);
+          const altura = parseDecimal(fields.altura.value);
+
+          if (!Number.isFinite(peso) || peso <= 0) {
+            trackToolError('imc', 'peso');
+            showError('calc.invalid', textOf(currentLang(), 'calc.invalidWeightHint') || 'Introduce un peso mayor que cero.');
+            return;
+          }
+          if (!Number.isFinite(altura) || altura <= 0) {
+            trackToolError('imc', 'altura');
+            showError('calc.invalid', textOf(currentLang(), 'calc.invalidHeightHint') || 'Introduce una altura mayor que cero.');
+            return;
+          }
+
+          const v = imc(peso, altura);
+          const key = clasificarImcKey(v);
+          const rango = rangoSaludablePeso(altura);
+
+          if (error) error.hidden = true;
+          if (errorDetail) errorDetail.hidden = true;
+          val.imc.textContent = formatEs(v, 1);
+          val.rango.textContent = formatEs(rango.min, 1) + ' – ' + formatEs(rango.max, 1) + ' kg';
+          val.catEs.textContent = textOf('es', 'calc.' + key);
+          val.catEn.textContent = textOf('en', 'calc.' + key);
+          val.imcNoteEs.textContent = textOf('es', 'calc.imcNote').replace('{0}', formatEs(v, 1));
+          val.imcNoteEn.textContent = textOf('en', 'calc.imcNote').replace('{0}', formatEs(v, 1));
+          applyLang(currentLang());
+          trackToolComplete('imc');
+          setBusy(false);
+          if (result) result.hidden = false;
+        } catch (err) {
+          setBusy(false);
+          showError('calc.invalid', 'Ocurrió un error inesperado al calcular. Revisa los valores e inténtalo de nuevo.');
+        }
+      }, 120);
+    }
+
+    form?.addEventListener('submit', (e) => { e.preventDefault(); compute(); });
+    root.querySelector('[data-reset]')?.addEventListener('click', () => {
+      // Restablece valores por defecto solo por acción explícita del usuario.
+      for (const f of Object.values(fields)) f.value = f.defaultValue;
+      setBusy(false);
+      if (error) error.hidden = true;
+      if (errorDetail) errorDetail.hidden = true;
+      if (result) result.hidden = true;
+    });
+    compute();
+  }
+</script>
+
+<style>
+  .tool-widget__loading {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 1.5rem; color: var(--text-muted); font-size: 0.9rem;
+  }
+  .tool-widget__field-hint {
+    font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem;
+  }
+</style>

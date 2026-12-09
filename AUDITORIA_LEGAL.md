@@ -1,0 +1,387 @@
+# Auditoría legal — Solvya
+
+> **Documento generado por IA tras una revisión técnica del código. NO es asesoramiento legal.**
+> **No soy abogado.** Este informe separa **hechos verificados en el código** de **riesgos/huecos**, pero la confirmación de cumplimiento requiere revisión por un profesional legal cualificado.
+>
+> **Fecha del análisis:** 3 de diciembre de 2026 · **Web:** Solvya (Astro 7 + Cloudflare Pages, sitio estático sin backend)
+> **URL de prueba:** `https://solvya.pages.dev` (dominio `.pages.dev`, proyecto personal sin ánimo de lucro, sin AdSense real, sin vínculos contractuales con usuarios, **no hay por ahora problema legal demostrable**, pero esto **no** equivale a "imposible demandar").
+>
+> **Marcadores:** ✅ implementado y verificado · 🟡 implementado parcial / con matices · ❌ pendiente / no implementado · 💡 recomendación (no obligación automática).
+
+---
+
+## 0. Resumen ejecutivo (veredicto)
+
+- **Como sitio estático sin backend, sin recopilar datos personales propios, sin tracking activo, sin monetización, sin contenido de terceros copiado ni engaños, la exposición legal hoy es mínima.**
+- Ya existe base seria de cumplimiento: **RGPD**, **cookies/ePrivacy**, **LSSI-CE**, **aviso legal**, **términos**, **disclaimers**, **no asesoramiento profesional**, **no garantía de exactitud**, **propiedad intelectual**, **contacto**, **transparencia**.
+- **Lo más importante que falta** (no urgente hoy, crítico antes de comercializar): **identificación legal completa** (nombre, domicilio, NIF/CIF, email), **decidir no-lucro vs comercial**, **alinear aviso legal + privacidad + AdSense**, y **activar AdSense bien** (IDs reales + `ads.txt` + revisión de políticas + contenido YMYL + LSSI comercial + RGPD).
+- **No es culpa del código**; son **decisiones/contenido legal** que requieren **datos tuyos reales** + **abogado**. No inventaré nombre/CIF/domicilio ni contenido legal.
+- Detectado adicionalmente **no legal pero de corrección**: **producción desactualizada** respecto al código local (15 URLs → 404 + índice de búsqueda roto), claves duplicadas, `pdfkit` sin usar, etc. (ver §11).
+
+---
+
+## 1. Contexto actual verificado
+
+- **Tecnología:** Astro 7, salida estática, `dist/`, **sin backend propio**, **sin base de datos**, **sin servidor de aplicaciones**, **sin API propia**. Hosting **Cloudflare Pages**.
+- **Proyecto personal sin ánimo de lucro** (así lo declara el sitio en aviso legal y privacidad). Conflicto menor interno: `about.astro` dice "**equipo independiente**". 
+- **Sin AdSense real**: `SITE.adsClient = 'ca-pub-XXXX'` (o `PUBLIC_ADSENSE_CLIENT` si se setea), slots dummy `1111111111…`, `public/ads.txt` con `pub-XXXXXXXXXXXXXXXX`. **El código no carga ningún anuncio** (`loadAdSense()` bloquea `XXXX`, exige consentimiento `ads`, `AdSlot` queda vacío).
+- **Sin Google Analytics activo**: `SITE.analyticsId = PUBLIC_GA4_ID || null`. GA4 **no se carga** sin `PUBLIC_GA4_ID` + consentimiento. (No se puede verificar tu panel de Cloudflare; confirmar que no haya variables activas si es prueba.)
+- **Sin cobros, sin cuentas, sin registros, sin pagos, sin contenido generado por usuarios, sin comentarios, sin newsletter.**
+- **Sin tracking antes de consentimiento**, sin pixels ocultos, sin telemetría propia, sin `sendBeacon`, sin `sessionStorage`, sin contenido de terceros, sin `target=_blank` sin `noopener`.
+- **Canonical/sitemap/robots** permiten indexar; `robots.txt` `Allow: /`, sitemap, `index, follow`. El sitio es **público e indexable**, aunque sea "de pruebas". (Ver §9.)
+
+---
+
+## 2. Privacidad y protección de datos (RGPD / GDPR)
+
+### Base legal y principio
+
+- **Aviso verificado:** el RGPD **no se apaga por no tener ánimo de lucro**; aplica a cualquier tratamiento de datos personales. Excepción de **actividad exclusivamente personal/familiar sin conexión profesional** (art. 2(2)(c)), pero un **sitio público** no encaja plenamente.
+- **Principio de minimización:** tu web está muy bien posicionada — **no tratas datos que no necesitas**.
+- **No hay obligación de DPO** a esta escala (no se ha verificado ninguno; no es requisito en tu caso típico).
+
+### 2.1 Implementado ✅ / 🟡
+
+| Requisito | Estado | Evidencia |
+|---|---|---|
+| Política de privacidad | ✅ | `privacy-policy.astro` + `en/privacy-policy.astro` |
+| Responsable del tratamiento | 🟡 | Declara "proyecto personal sin ánimo de lucro" + email; **sin datos completos** (ver §10). |
+| Finalidades del tratamiento | ✅ | Funcionamiento local, contacto, GA4, AdSense |
+| Base jurídica | ✅ | art. 6.1.a (consentimiento) + art. 6.1.f (interés legítimo para preferencias necesarias) |
+| Qué datos se tratan | ✅ | LocalStorage (2 prefs); GA4 anonimizado; AdSense; contacto; **nada de calculadoras** |
+| Minimización / procesamiento local | ✅ | Herramientas 100 % en navegador; sin envío de cifras |
+| **No** se recopilan datos de salud/financieros | ✅ | Las cifras no salen del navegador; sin registros |
+| Conservación | ✅ | Preferencias hasta borrar; GA `_ga` hasta 14 meses (o revocar); AdSense variable; contacto → tu correo |
+| Destinatarios | 🟡 | Lista **Google**; **no lista Cloudflare** (hosting/procesador) |
+| Transferencias internacionales | ✅ | Google EE. UU. con **Data Privacy Framework UE–EE. UU.** + **cláusulas contractuales tipo**; enlaza políticas Google |
+| Derechos del interesado | ✅ | Acceso, rectificación, supresión, oposición, limitación, portabilidad |
+| Reclamación ante autoridad | 🟡 | **AEPD** (ES); la versión EN también cita AEPD; recomendar autoridad del país del usuario |
+| Contacto para privacidad | ✅ | `mailto:` email |
+| Cambios + fecha de revisión | ✅ | §8 + fecha (última revisión 16/09/2026) |
+| Contacto sin servidor | ✅ | `mailto:`, "no se almacenan ni transmiten a nuestros servidores", enlace a privacidad |
+| Consentimiento explícito (tracking) | ✅ | Consent Mode v2 + banner; nada no esencial antes de aceptar |
+
+### 2.2 Pendiente ❌ / 🟡
+
+- **Identificación completa del responsable** (nombre completo, domicilio, NIF/CIF, email). El propio sitio lo promete antes de comercial. **RGPD + LSSI lo exigen cuando apliquen.**
+- **Cloudflare como encargado**: hosting/CDN procesa IPs/logs de conexión. Listar en privacidad + tener su **DPA**. (Cloudflare tiene DPA estándar; **no verificado**.)
+- **Google como encargado**: confirmar **contrato de tratamiento** con Google (Analytics/AdSense) al activarlos; revisar restricciones AdSense.
+- **Formulario de contacto**: añadir **finalidad + conservación** de los mensajes; nota de privacidad **en el propio formulario**; considerar **email institucional** en vez de Gmail personal; confirmar fiabilidad `mailto`.
+- **Precisión interna**: privacidad dice **"tres preferencias"** (incl. idioma); **realmente se guardan 2** (`theme`, `solvya-cookie-consent`); `solvya-lang` **no se escribe** (`initLang()` no se llama). Corregir texto **o** llamar `initLang()`.
+- **Privacidad dice AdSense activo** ("mostramos anuncios…") mientras **no se sirve ningún anuncio**. Alinear con realidad. (Ver §4.)
+- **Reclamación**: autoridad de control del país del usuario (no solo AEPD).
+- **No se verifica** contrato de tratamiento con Cloudflare ni aceptación de términos de Google al activar tracking.
+
+---
+
+## 3. Cookies, almacenamiento local y ePrivacy
+
+### 3.1 Implementado ✅
+
+| Requisito | Estado | Evidencia |
+|---|---|---|
+| Banner de cookies | ✅ | `CookieConsent.astro`, `role="dialog"`, se muestra sin decisión previa |
+| **Aceptar todas** | ✅ | `#cc-accept` → `applyConsent({analytics:true,ads:true})` |
+| **Rechazar todas** | ✅ | `#cc-reject` / `#cc-modal-reject` → `removeTracking()`; **misma relevancia que aceptar**; no oculto |
+| **Personalizar** | ✅ | `#cc-customize`; categorías necesarias / análisis / publicidad |
+| **Revocar** | ✅ | Pie "Ajustes de cookies" → `openCookieSettings`; reabre modal; revertir consentimiento |
+| **Por defecto denied** | ✅ | Consent Mode v2 `*_denied`; `ads_data_redaction`, `url_passthrough`; `adsbygoogle` stub sin consentimiento ads |
+| **Nada no esencial antes de consentir** | ✅ | `loadGA`/`loadAdSense` solo tras consentimiento + IDs reales |
+| Consentimiento **no pre-marcado** | 🟡 | Funcionalmente no lo es (`openModal()` resetea `checked` a estado real, por defecto `false`; sin JS no se carga tracking), **pero el HTML renderiza `checked`** en `cc-analytics`/`cc-ads`. **Nit:** quitar atributo `checked`. |
+| Rechazar igual de fácil que aceptar | ✅ | Botones equivalentes |
+| Transparencia + enlace privacidad | ✅ | Describe categorías + enlace |
+| Política de cookies | 🟡 | Dentro de privacidad + banner; **no hay página separada de cookies** |
+| Almacenamiento estrictamente necesario | ✅ | `theme`, `solvya-cookie-consent`, `solvya-lang`(inerte); **no se envía**; no requiere consentimiento |
+| `_ga*` limpiadas al revocar | ✅ | `removeTracking()` |
+| `anonymize_ip` (GA4) | ✅ | `anonymize_ip: true` |
+| Sin cookies de terceros hoy | ✅ | Nada no esencial se carga |
+| No consentimiento obligatorio hoy | ✅ | Si no se instala nada no esencial, no se exige; **tu banner va más allá** |
+
+### 3.2 Almacenamiento verificado
+
+- `localStorage` únicamente: **`theme`**, **`solvya-cookie-consent`**, y código inerte `solvya-lang`. Nada se transmite. No se usa `sessionStorage`.
+- `consent` guarda `{analytics, ads}` + por defecto denegado. Persiste hasta borrar / revocar.
+- Sin cookies propias de servidor (no hay backend). Sin `Set-Cookie` propio.
+
+### 3.3 Pendiente ❌ / 🟡
+
+- Quitar atributo `checked` inicial (nit de cumplimiento estricto). 
+- Página de **política de cookies** separada (muchas guías ES; no estrictamente obligatorio si la política de privacidad + banner son completos).
+- Precisar lista exacta de almacenamiento (**2** vs "3"). 
+- Revisión final contra **guías AEPD de cookies** + **Consent Mode v2** al activar GA4/AdSense.
+- Confirmar que `PUBLIC_GA4_ID` / `PUBLIC_ADSENSE_CLIENT` **no** estén seteadas en Cloudflare si es prueba.
+
+---
+
+## 4. Publicidad — Google AdSense (y análisis GA4)
+
+### 4.1 Estado hoy ✅ / 🟡
+
+- **AdSense NO está activo**: `ca-pub-XXXX`, slots dummy, `ads.txt` placeholder, no se inyecta script, `<ins>` vacío. **No se sirve publicidad** → **no hay aún obligaciones AdSense ni publicidad comercial.**
+- **`AdSlot.astro`**: anuncio **etiquetado** "Publicidad / Advertisement"; `data-ad-client`/`data-ad-slot`; `<noscript>`.
+- **`public/ads.txt`** presente (placeholder).
+- **GA4** preparado con Consent Mode v2 + `anonymize_ip`; inactivo sin ID + consentimiento.
+- **Consentimiento de publicidad separado** (`ads`) + `ad_user_data` + `ad_personalization`; `ads_data_redaction`.
+- Privacidad explica AdSense + GA4 + Google como encargado + transferencias + cookies + revocación + enlaces Google (`policies.google.com`, `adssettings.google.com`).
+- Aviso legal: **no comercial** + promete identificación si pasa a comercial. 
+- Contenido educativo/orientativo + disclaimers (salud/YMYL especialmente sensible para AdSense).
+
+### 4.2 Pendiente para activar AdSense correctamente ❌
+
+1. **IDs reales**: `PUBLIC_ADSENSE_CLIENT`/`SITE.adsClient = ca-pub-XXXXXXXXXXXXXXXX`, slots reales `SITE.adSlots`.
+2. **`ads.txt` real**: `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0` → tu `pub-` real. *(Bug de doc: `PLAN_DE_ACCIÓN` dice `adClient`, el código usa `adsClient`.)*
+3. **Solicitud y aprobación AdSense** + cumplir **políticas de Google AdSense**.
+4. **Categorías restringidas**: salud/médico, contenido YMYL, etc. Revisar si tus calculadoras/artículos sanitarios + financieros están permitidos / con restricciones.
+5. **Contenido original y suficiente**, navegación clara, **sin publicidad engañosa**, respetar límites de publicidad intrusiva; **no** requerir click; política de cookies + privacidad + **contacto**.
+6. **Consent Mode v2** correcto (ya hay estructura) + `ads.txt`.
+7. **LSSI-CE comercial**: AdSense → **actividad comercial** → **identificación completa art. 10** + revisar aviso.
+8. **RGPD**: Google encargado + transferencias + consentimiento `ads` + privacidad actualizada; **no** tracking sin consentimiento.
+9. **Alinear texto**: aviso ("no comercial") vs privacidad ("mostramos AdSense") vs realidad. 
+10. Revisar **ePrivacy** para publicidad + conservación de cookies AdSense.
+
+---
+
+## 5. LSSI-CE (España, comercio electrónico / servicios de la sociedad de la información)
+
+### 5.1 Implementado ✅ / 🟡
+
+- **Aviso legal** (`disclaimer.astro` + EN).
+- **Medio de contacto** (formulario + `mailto:` + email `xuaninformatica@gmail.com` + footer).
+- **Identificación** parcial + **no comercial** + **promesa** de completar ID si pasa a comercial + contacto.
+- **Condiciones de uso** (`terms.astro` + EN).
+- **Política de privacidad** + **cookies**.
+- **Propiedad intelectual** básica.
+- **No spam**, no engaño, enlaces externos transparentes, no responsabilidad por terceros.
+- Sitio informativo sin venta → **probablemente no aplica art. 10 comercial hoy**. *(Autoevaluación; confirmar con abogado.)*
+
+### 5.2 Pendiente ❌ / 🟡
+
+- **Identificación completa** si hay **actividad comercial/onerosa** (incl. **AdSense**): nombre, domicilio, NIF/CIF, email; y sociedad si la hubiera. *(Cumplir antes de activar.)*
+- **Decidir y unificar** "sin ánimo de lucro/no comercial" vs "preparado para publicidad AdSense". 
+- **Ley aplicable / jurisdicción** en términos. 
+- **Política de cookies** separada (opcional).
+- Verificación de **propiedad intelectual** de todo contenido. 
+- **RSS/contenido reutilizado**: tu RSS no es restricción; no se sabe qué hagan terceros. 
+- Email personal Gmail como contacto legal → considerar institucional. 
+- Revisión legal formal. 
+
+---
+
+## 6. Contenido: responsabilidad, exactitud, YMYL, disclaimers
+
+### 6.1 Implementado ✅
+
+- **No asesoramiento profesional**: sanitario, financiero, legal, técnico. 
+- **Salud** (`toolDisclaimer.health`): orientativo; no sustituye diagnóstico ni profesional sanitario.
+- **Finanzas** (`toolDisclaimer.finance`): estimaciones; consulta asesor; tasas orientativas.
+- **Seguridad** (`toolDisclaimer.security`): procesamiento local.
+- **General** + **`articleDisclaimer`** por artículo + `ArticleDisclaimer`.
+- **No garantía de exactitud**; puede haber errores/omisiones; tasas/fórmulas/estándares pueden cambiar; verificar con profesional. (`disclaimer.astro` §2-4; aviso `articleDisclaimer`.)
+- **No responsabilidad** por decisiones basadas en resultados. 
+- **Sin garantía de exactitud + sin responsabilidad** (secciones 2-4 del aviso legal) + `resultados orientativos`. No hay cláusula explícita de "servicio tal cual / puede interrumpirse"; por eso en §6.2 se recomienda reforzar.
+- **Contenido educativo/divulgativo** + fuentes públicas (OMS, ISO, NIST, ECB, INE, BCE, BLS, ONS…). 
+- **Salud**: fórmulas estándar (OMS IMC, Mifflin-St Jeor, Karvonen, Naegele…) + disclaimers; **embarazo/ovulación** no son diagnóstico; **no reemplaza ginecólogo**.
+- **Finanzas**: orientativo; no recomendación; **IVA España** marcado; **"no asesoramiento fiscal"** vía disclaimer general; hipoteca sin comisiones/seguros especificado; interés simple/compuesto notas.
+- **JWT generador**: "para desarrollo y pruebas", no producción. **MD5**: checksum, no se afirma seguridad criptográfica. **Contraseñas/UUID**: Web Crypto local. **QR/Code39**: local. **Conversión numérica** determinista.
+- **No se presenta como profesional/oficial**. 
+
+### 6.2 Pendiente ❌ / 🟡 (reducen riesgo pero no lo eliminan)
+
+- **Exactitud real no verificable por mí.** Disclaimers **mitigan**, no curan. Revisar especialmente:
+  - **Guía IVA España 2026 + Calculadora IVA** (tipos 21/10/4 %, cambios legales, vigencia) con **asesor fiscal**.
+  - **Contenido sanitario** con **profesional médico/sanitario**; cumplir políticas **YMYL** de Google; embarazo/salud especialmente sensible.
+  - **Finanzas** (hipoteca, interés, inflación, divisas) con **asesor financiero**; 
+  - **Divisas estáticas** `exchange-rates.js` (`LAST_UPDATED=2026-09-01`, base EUR, "orientativas"; muestra "Actualizado"; **hoy 2026-12-03 ~3 meses**; no para transacciones reales) → **actualizar periódicamente + mostrar fuente**; no se puede usar para transacciones. 
+  - **Inflación** (INE/BCE/BLS/ONS): verificar **origen + fecha** de datos + metodología. 
+  - **"Tasas de referencia orientativas"** + disclaimer; añadir **no usar para transacciones**. 
+- **`about.astro`**: dice fuentes OMS/ISO/NIST y "verificable"; confirmar que todo dato tenga fuente/fecha. 
+- **Términos**: `resultados orientativos` + remite a aviso; reforzar **"tal cual / sin garantías"** + no garantía de disponibilidad. 
+- **Propiedad intelectual del output generado** (QR, barcode, hashes, conversiones, JWT…): normalmente output no es contenido protegido de la web; **input del usuario** no se toca; el usuario responde de su input (esp. contraseñas/JWT/datos sensibles; aunque nada sale del navegador). 
+- **Datos sensibles**: aunque se procesan localmente, conviene advertir no introducir datos sensibles (salud, etc.) en herramientas online; **todo local** mitiga. 
+- **Accesibilidad** no es contenido legal pero relacionada; ver §9. 
+
+---
+
+## 7. Propiedad intelectual / copyright
+
+### 7.1 Implementado ✅
+
+- **Contenido original** propio (artículos, diseño, código, logo/favicon). 
+- **Puedes compartir artículos citando la fuente**. 
+- **Sin contenido de terceros copiado** (no scraping; no imágenes externas; no fuentes externas). 
+- **Sin afiliación falsa** con Google/OMS/etc. 
+- **Herramientas de código abierto** bajo sus respectivas licencias (p. ej. `qrcode-generator` MIT; `pdfkit` **sin uso**); `package.json`/`package-lock`. 
+- **No se incluye código con licencia incompatible** detectado. 
+- **Output generado por el usuario** no es contenido copiado de la web. 
+- **RSS** expone contenido propio; no restringe reutilización explícitamente (no hay cláusula de prohibición total; "puedes compartir citando"). 
+
+### 7.2 Pendiente 🟡
+
+- Revisar **licencia del propio proyecto** (no se ha añadido `LICENSE`); "código protegido" + "OSS bajo sus licencias" es ambiguo. 
+- Revisar **licencia de imágenes/iconos/emoji** si en el futuro se añaden recursos externos. 
+- Confirmar fuente de **contenido factual** (IVA, salud…). 
+- Posible cláusula anti-scraping (ya hay "no bots que sobrecarguen" en términos). 
+
+---
+
+## 8. Contacto
+
+### 8.1 Implementado ✅ / 🟡
+
+- **`contact.astro` + `en/contact.astro`** + email `xuaninformatica@gmail.com` en pie + aviso + privacidad. 
+- Formulario `mailto:` (`name/email/message` o `Nombre/Email/Mensaje`; EN `Name/Email/Message`); `enctype=text/plain`; `method=post` a `mailto:`. 
+- **No almacena ni transmite a tu servidor**; usa **tu propio correo**; nota honesta + enlace a privacidad. 
+- Privacidad §B documenta contacto. 
+- GDPR contacto + derechos contacto. 
+
+### 8.2 Pendiente 🟡 / ❌
+
+- Fiabilidad `mailto:`: **sin cliente de correo no se envía nada**; no hay confirmación. Email directo en pie mitiga. **Considerar formulario real + nota + procesador** o al menos aclarar. 
+- "Te responderemos lo antes posible": honesto pero sin garantía de plazo; no es ilegal, reforzar. 
+- **Finalidad + conservación** de mensajes de contacto + nota en formulario + base jurídica. 
+- **Email personal Gmail** vs **institucional** para contacto legal. 
+- Nota GDPR **dentro** del formulario (hoy solo enlaza privacidad). 
+
+---
+
+## 9. "Cosas raras", no engaño, seguridad, accesibilidad, despliegue
+
+### 9.1 No hay "cosas raras" (verificado) ✅
+
+- Sin **dark patterns**, sin **consentimiento pre-marcado efectivo**, sin rechazo escondido, sin engaño. 
+- Sin **seguimiento encubierto**, sin pixels, sin telemetría propia, sin venta de datos, sin compartir salvo Google con consentimiento. 
+- Sin **contenido oculto, cloaking, keyword stuffing, spam, publicidad no etiquetada, afiliación falsa**. 
+- Publicidad **etiquetada**. Sitio honesto. 
+- **Sin XSS de datos del usuario** en lo revisado (`escapeHtml` en RegexTester; sin inyección de input). *(Nit cosmético/defensa en profundidad abajo.)*
+
+### 9.2 Seguridad / no fuga ✅ / 🟡
+
+- Sin backend, sin secretos, sin `.env` expuesto, `.env*`/`node_modules`/`dist` gitignored. 
+- `target=_blank` + `rel=noopener noreferrer`. 
+- Sin fuentes/CDN externos; sin imágenes de terceros. 
+- `escapeHtml` para input del usuario donde se inserta en DOM. 
+- **Nit (no fuga, no legal):** `search.astro` inserta datos **propios** del índice en `innerHTML` sin escapar (datos de confianza; recomendable escapar). 
+- **Nit (cosmético):** `RegexTester` resalta con `escapeHtml` y luego indexa sobre string no escapado → resaltado puede descuadrarse; no es fuga. 
+- **`pdfkit` sin uso**; claves duplicadas `units`/`calculate` en `site.js`. 
+- **Procesador hosting** Cloudflare no listado (ver §2). 
+
+### 9.3 Accesibilidad (EU Accessibility Act / WCAG) 🟡
+
+- HTML semántico, `lang`, `aria`, `role`, `label`, `alt`, focus, responsive, tema claro/oscuro, `noopener`, `skip` no verificado. **No es una auditoría WCAG 2.1/2.2 AA.** Si sales de prueba/UE, revisar. **No es fuga legal**, pero puede ser riesgo.
+
+### 9.4 Despliegue (no legal, pero "todo correcto") 🟡 / ❌
+
+- **Producción desactualizada** vs tu `dist/` local: **181 vs196 URLs**, faltan **15** (herramienta `descuento`, artículos `como-calcular-descuento-porcentaje`, `guia-iva-espana-2026`, `guia-interes-compuesto`, `cuanta-agua`, **5 EN salud**…), **buscador desplegado enlaza 5 URLs EN que dan404**. **Redesplegar.**
+- `.pages.dev` test vs **dominio propio**; `canonical`/sitemap vs dominio final; **301** si migras; **Google Search Console** (`google934a8f7ee2c73c9a.html` ya). **No es ilegal**, pero afecta corrección. 
+- `trailingSlash` consistente. 
+
+---
+
+## 10. Hoja de acción (pendiente, por prioridad)
+
+> Distingue **A) técnico seguro** (no toca texto legal; no rompe; no inventa datos) de **B) legal** (requiere tus datos + abogado).
+
+### A) Técnico seguro (no es asesoramiento legal)
+1. **Redesplegar** build local → corregir 15 URLs404 + buscador roto. 
+2. Quitar atributo `checked` inicial en modal de cookies. 
+3. Corregir privacidad **"tres"→"dos"** preferencias **o** llamar `initLang()`. 
+4. Unificar **"proyecto personal sin ánimo de lucro"** vs **"equipo independiente"**. 
+5. Alinear aviso legal vs privacidad vs **AdSense** realidad (aún no activo). 
+6. Listar **Cloudflare** (hosting/encargado) + Google en privacidad; enlazar DPAs. 
+7. **`ads.txt`/IDs reales** + `adsClient` vs doc `adClient`; placeholder → real (cuando aplique). 
+8. Escapar `search.astro`; revisar resaltado `RegexTester`. 
+9. `LICENSE` propio; quitar `pdfkit`; claves duplicadas `site.js`. 
+10. Mostrar **fuente + fecha** en divisas/inflación; nota "orientativo, no para transacciones"; actualizar `LAST_UPDATED`. 
+11. Nota en formulario de contacto (finalidad + privacidad + conservación). 
+12. Página **Política de Cookies** separada (opcional). 
+13. Verificar no hay `PUBLIC_GA4_ID`/`PUBLIC_ADSENSE_CLIENT` activos en Cloudflare (prueba). 
+
+### B) Legal (revisión profesional; necesitas tus datos)
+1. **Identificación legal completa** + NIF/CIF + domicilio + email. 
+2. **Decidir no-lucro vs comercial**; si AdSense → **LSSI comercial**. 
+3. Revisar **políticas AdSense + categorías restringidas (salud/YMYL)** antes de activar. 
+4. **Abogado** revise **aviso legal, privacidad, términos, cookies** + `ads.txt`. 
+5. **Asesor fiscal** revise **IVA/España 2026** y contenido financiero. 
+6. **Profesional sanitario** revise contenido sanitario + disclaimers. 
+7. **DPAs**: Cloudflare + Google; transferencias internacionales. 
+8. **Términos**: ley aplicable + jurisdicción + "tal cual/sin garantías" + severabilidad. 
+9. Contacto institucional + retención + nota en formulario. 
+10. **Accesibilidad** formal si sales de prueba. 
+11. Reevaluar **producción pública/indexable** vs prueba (`noindex`, robots, auth). 
+
+---
+
+## 11. Anexo técnico verificado
+
+### 11.1 Datos tratados / no tratados
+
+- ✅ **No** se envían datos de calculadoras. 
+- ✅ **No** se recopilan datos sanitarios/financieros. 
+- ✅ **No** hay cuentas/registros/pagos/UGC. 
+- ✅ **No** hay backend propio/DB. 
+- 🟡 Hosting **Cloudflare** recibe conexión (IP/logs) como servicio. 
+- 🟡 **Google GA4/AdSense** (inactivos; si activos, con consentimiento + encargado). 
+- 🟡 Contacto `mailto`: datos del usuario → **tu** correo (no servidor web). 
+
+### 11.2 LocalStorage
+
+| Clave | Valor | Esencial | Se envía |
+|---|---|---|---|
+| `theme` | `dark`/`light` | sí | no |
+| `solvya-cookie-consent` | `{analytics,ads}` | sí | no |
+| `solvya-lang` | `es`/`en` | (código inerte; no se escribe) | no |
+
+### 11.3 Terceros cargados (y cuándo)
+
+- **Google Tag Manager / gtag GA4** `googletagmanager.com/gtag/js` → solo `analytics` + `PUBLIC_GA4_ID`. `anonymize_ip`. 
+- **Google AdSense** `pagead2.googlesyndication.com/...adsbygoogle.js` → solo `ads` + cliente real no-`XXXX`. 
+- **Cloudflare Pages** hosting/CDN. 
+- *(Sin* Google Fonts, sin CDN propio, sin trackers adicionales.*)
+
+### 11.4 Legales presentes en el sitio
+
+- `/privacy-policy/` + `/en/privacy-policy/` ✅
+- `/disclaimer/` (aviso legal) + EN ✅
+- `/terms/` + EN ✅
+- Banner cookies + política + Ajustes ✅
+- `/contact/` + `/en/contact/` ✅
+- `mailto:` + email footer ✅
+- `public/ads.txt` (**placeholder**) ✅🟡
+- `public/robots.txt`, sitemap, canonical, hreflang ✅
+- `google934a8f7ee2c73c9a.html` (Search Console) ✅
+- `disclaimer` `role="note"`, disclaimers herramienta/artículo ✅
+- **No** `LICENSE` propio 🟡
+- **No** Política de Cookies separada 🟡
+- **No** identificación legal completa ❌
+
+### 11.5 Tracking / consent
+
+- Consent Mode v2 default `denied`. 
+- `analytics` / `ads` separados. 
+- `ad_user_data`, `ad_personalization`, `ads_data_redaction`, `url_passthrough`. 
+- `anonymize_ip`. 
+- Revoke + limpiar `_ga*`. 
+- Nada no esencial antes de decidir. 
+- Nit: `checked` inicial en modal (reset por JS). 
+
+### 11.6 Corrección (no legal)
+
+- Duplicados `units`/`calculate`. `pdfkit`. `initLang` no llamada. `initLang` `solvya-lang`. 
+- Producción stale. 
+- Buscador `innerHTML` no escapado (datos propios). 
+- RegexTester resaltado. 
+- Doc `adClient` vs código `adsClient`. 
+
+---
+
+## 12. Conclusión
+
+**En tu estado real — sitio estático público sin backend, sin tratar datos personales propios, sin tracking activo, sin monetización, sin contenido copiado, sin engaños, con aviso legal + privacidad + términos + cookies + disclaimers + contacto honestos — la exposición legal hoy es mínima.** Tu conclusión es razonable.
+
+**Pero:** (a) **GDPR no se apaga por no tener ánimo de lucro** (aplica cuando se trate cualquier dato personal: contacto, hosting, GA4, AdSense); (b) **LSSI-CE comercial** se activa con **publicidad/AdSense** o venta; (c) **no hay identificación legal completa**; (d) **AdSense no está realmente puesto**; (e) **tus disclaimers reducen riesgo pero no curen errores**; (f) **no puedo garantizar cero reclamaciones**. 
+
+**Recomendación final:** mantén el principio (no tratar datos innecesarios; nada no esencial sin consentimiento; transparencia total; disclaimers; no profesional; no garantía de exactitud), completa **identificación + alineación legal + AdSense** **antes** de comercializar, **redespliega** tu build local, y **haz revisar todo por un abogado** (y contenido por asesor fiscal/sanitario). 
+
+---
+
+*Este documento no es asesoramiento legal. Verifica contra la normativa vigente en tu jurisdicción y con un profesional.*

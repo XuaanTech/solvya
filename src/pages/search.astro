@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../data/site';
+import { langText } from '../lib/i18n';
+import { readingTimeFromFile, pick, isEnArticlePath } from '../lib/utils';
+import ArticleCard from '../components/ArticleCard.astro';
+import categories from '../data/categories.json';
+
+const es = 'es';
+
+const allModules = import.meta.glob('../content/**/*.mdx', { eager: true });
+
+const allArticles = [];
+for (const [filePath, mod] of Object.entries(allModules)) {
+  if (isEnArticlePath(filePath)) continue;
+  const parts = filePath.split(/[\\/]/);
+  const slug = String(parts[parts.length - 1] || '').replace(/\.mdx$/, '');
+  const category = parts[parts.length - 2] ?? '';
+  const fm = mod.frontmatter ?? mod.metadata ?? {};
+  if (!fm.title) continue;
+  const catDef = categories.find((c) => c.slug === category);
+  let readingTime = '';
+  try { readingTime = readingTimeFromFile(mod.file ?? filePath, 'es'); } catch { /* ignore */ }
+  allArticles.push({
+    url: `/${category}/${slug}/`,
+    data: { ...fm, readingTime, category: catDef?.name ?? { es: fm.categoryName ?? '', en: fm.categoryName ?? '' } }
+  });
+}
+allArticles.sort((a, b) => String(b.data.date ?? '').localeCompare(String(a.data.date ?? '')));
+
+// SSR fallback: sin query, mostrar todos los artículos (para acceso directo sin JS)
+const q = (Astro.url.searchParams.get('q') || '').trim().toLowerCase();
+const ssrResults = q
+  ? allArticles.filter((a) => {
+      const haystack = [
+        a.data.title || '',
+        a.data.titleEn || '',
+        a.data.description || '',
+        a.data.descriptionEn || '',
+        a.data.category?.es || '',
+        a.data.category?.en || ''
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
+    })
+  : allArticles;
+---
+<BaseLayout title={langText(es, 'ui.searchResults')} description={langText(es, 'search.hint')} noindex>
+  <div class="page-search container">
+    <Breadcrumbs items={[{ label: langText(es, 'ui.searchResults') }]} />
+
+    <h1 class="page-title" data-i18n="ui.searchResults">{langText(es, 'ui.searchResults')}</h1>
+    <p class="page-search__hint" data-i18n="search.hint">{langText(es, 'search.hint')}</p>
+
+    <!-- Resultados dinámicos (JS los rellena y filtra) -->
+    <div data-results class="search-results"></div>
+
+    <!-- Estado vacío -->
+    <p data-empty class="search-empty" hidden>{langText(es, 'search.empty')} <strong data-query></strong></p>
+
+    <!-- Fallback SSR: se muestra solo si JS no carga o no hay query -->
+    <div class="article-grid article-grid--columns-3" data-ssr-results>
+      {ssrResults.map((a) => (
+        <a href={a.url} class="search-result-card" data-astro-prefetch="hover">
+          <span class="search-result-card__category">{pick(a.data.category, es)}</span>
+          <h3 class="search-result-card__title">{pick(a.data.title, es)}</h3>
+          <p class="search-result-card__desc">{pick(a.data.description, es)}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get('q') || '').trim().toLowerCase();
+      const resultsEl = document.querySelector('[data-results]');
+      const emptyEl = document.querySelector('[data-empty]');
+      const queryEl = document.querySelector('[data-query]');
+      const ssrEl = document.querySelector('[data-ssr-results]');
+
+      const lang = document.documentElement.getAttribute('data-lang') || document.documentElement.lang || 'es';
+      const pickB = (es, en) => (lang === 'en' ? en || es : es || en);
+      const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+      if (queryEl) queryEl.textContent = q;
+
+      // Sin query: ocultar todo
+      if (!q) {
+        if (ssrEl) ssrEl.hidden = true;
+        if (resultsEl) resultsEl.hidden = true;
+        if (emptyEl) emptyEl.setAttribute('hidden', '');
+        return;
+      }
+
+      // Con query: ocultar SSR, limpiar y buscar en índice
+      if (ssrEl) ssrEl.hidden = true;
+      if (resultsEl) {
+        resultsEl.hidden = false;
+        resultsEl.innerHTML = '';
+      }
+      if (emptyEl) emptyEl.setAttribute('hidden', '');
+
+      fetch('/search-index.json')
+        .then((r) => {
+          if (!r.ok) throw new Error('Índice no disponible');
+          return r.json();
+        })
+        .then((entries) => {
+          if (!Array.isArray(entries)) throw new Error('Índice inválido');
+          const needle = q;
+          const matches = entries.filter((e) => {
+            if (!e) return false;
+            const haystack = [
+              e.text || '',
+              e.titleEs || '',
+              e.titleEn || '',
+              e.descEs || '',
+              e.descEn || ''
+            ].join(' ').toLowerCase();
+            return !e.url.startsWith('/en/') && haystack.includes(needle);
+          });
+
+          if (matches.length === 0) {
+            if (emptyEl) emptyEl.removeAttribute('hidden');
+            return;
+          }
+
+          if (emptyEl) emptyEl.setAttribute('hidden', '');
+          matches.forEach((m) => {
+            const card = document.createElement('a');
+            card.href = m.url;
+            card.className = 'search-result-card';
+            card.setAttribute('data-astro-prefetch', 'hover');
+            card.innerHTML = `
+              <span class="search-result-card__category">${esc(pickB(m.categoryEs, m.categoryEn))}</span>
+              <h3 class="search-result-card__title">${esc(pickB(m.titleEs, m.titleEn))}</h3>
+              <p class="search-result-card__desc">${esc(pickB(m.descEs, m.descEn))}</p>
+            `;
+            resultsEl.appendChild(card);
+          });
+        })
+        .catch((err) => {
+          console.error('[solvya search] Error:', err);
+          if (resultsEl) resultsEl.innerHTML = '';
+          if (emptyEl) emptyEl.removeAttribute('hidden');
+        });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  slot?: 'home' | 'tool' | 'articleTop' | 'articleMid' | 'articleBottom';
+  className?: string;
+}
+const { slot = 'tool', className = '' } = Astro.props;
+const slotId = SITE.adSlots[slot] || SITE.adSlots.tool;
+---
+<div class={`ad-slot ${className}`} aria-hidden="true" role="region" aria-label="Espacio reservado para publicidad">
+  <div class="ad-slot__placeholder" aria-hidden="true"></div>
+  <ins
+    class="adsbygoogle ad-slot__ins"
+    style="display:block"
+    data-ad-client={SITE.adsClient}
+    data-ad-slot={slotId}
+    data-ad-format="auto"
+    data-full-width-responsive="true"
+    data-adtest="on"
+  ></ins>
+  <noscript>
+    <p>JavaScript desactivado.</p>
+  </noscript>
+</div>

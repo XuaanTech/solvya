@@ -1,0 +1,115 @@
+---
+import { langText } from '../../lib/i18n';
+
+interface Props {
+  lang?: string;
+}
+
+const { lang = Astro.url.pathname.startsWith('/en/') ? 'en' : 'es' } = Astro.props;
+
+const t = (key: string) => langText(lang, key) ?? key;
+---
+
+<section class="tool">
+  <header class="tool__header">
+    <h1 class="tool__title" data-i18n="calc.discountTitle">{t('calc.discountTitle')}</h1>
+    <p class="tool__subtitle" data-i18n="calc.discountSubtitle">{t('calc.discountSubtitle')}</p>
+  </header>
+
+  <form id="discount-form" class="tool__form" novalidate>
+    <div class="form-group">
+      <label class="form-label" for="discount-price" data-i18n="calc.priceOriginal">{t('calc.priceOriginal')}</label>
+      <input type="number" id="discount-price" name="price" step="0.01" min="0" data-i18n-placeholder="calc.pricePlaceholder" placeholder="{t('calc.pricePlaceholder')}" required class="form-input" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="discount-percent" data-i18n="calc.discountPercent">{t('calc.discountPercent')}</label>
+      <input type="number" id="discount-percent" name="percent" step="0.01" min="0" max="100" data-i18n-placeholder="calc.discountPlaceholder" placeholder="{t('calc.discountPlaceholder')}" required class="form-input" />
+    </div>
+
+    <button type="submit" class="btn btn--primary btn--block" data-i18n="calc.calculate">{t('calc.calculate')}</button>
+  </form>
+
+  <div id="discount-result" class="tool__result hidden" aria-live="polite">
+    <div class="result-card">
+      <div class="result-row">
+        <span class="result-label" data-i18n="calc.originalPrice">{t('calc.originalPrice')}</span>
+        <span class="result-value" id="res-original">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-label" data-i18n="calc.discount">{t('calc.discount')}</span>
+        <span class="result-value" id="res-discount">—</span>
+      </div>
+      <div class="result-row result-row--final">
+        <span class="result-label" data-i18n="calc.finalPrice">{t('calc.finalPrice')}</span>
+        <span class="result-value" id="res-final">—</span>
+      </div>
+      <div class="result-row result-row--saving">
+        <span class="result-label" data-i18n="calc.savings">{t('calc.savings')}</span>
+        <span class="result-value" id="res-saving">—</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="tool__note" data-i18n="calc.discountNote">{t('calc.discountNote')}</p>
+</section>
+
+<script>
+  const form = document.getElementById('discount-form');
+  const result = document.getElementById('discount-result');
+  const priceInput = document.getElementById('discount-price') as HTMLInputElement;
+  const percentInput = document.getElementById('discount-percent') as HTMLInputElement;
+  const resOriginal = document.getElementById('res-original');
+  const resDiscount = document.getElementById('res-discount');
+  const resFinal = document.getElementById('res-final');
+  const resSaving = document.getElementById('res-saving');
+
+  const currentLang = document.documentElement.getAttribute('data-lang') || 'es';
+  const fmt = (n: number) => n.toLocaleString(currentLang === 'en' ? 'en-US' : 'es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const price = parseFloat(priceInput.value);
+    const percent = parseFloat(percentInput.value);
+
+    if (!price || price < 0) return;
+    if (!percent || percent < 0 || percent > 100) return;
+
+    const discountAmount = price * (percent / 100);
+    const finalPrice = price - discountAmount;
+
+    resOriginal.textContent = fmt(price) + ' €';
+    resDiscount.textContent = '-' + fmt(discountAmount) + ' € (' + percent.toLocaleString(currentLang === 'en' ? 'en-US' : 'es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + ' %)';
+    resFinal.textContent = fmt(finalPrice) + ' €';
+    resSaving.textContent = fmt(discountAmount) + ' €';
+
+    result.classList.remove('hidden');
+    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+</script>
+
+<style>
+  .tool__header { margin-bottom: 1.5rem; }
+  .tool__title { font-size: 1.5rem; font-weight: 700; margin: 0 0 0.5rem; }
+  .tool__subtitle { color: var(--text-secondary); margin: 0; }
+  .tool__form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: end; margin-bottom: 1.5rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-label { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); }
+  .form-input { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 0.375rem; background-color: var(--bg-secondary); color: var(--text-primary); font-size: 0.9375rem; }
+  .btn--block { width: 100%; grid-column: 1 / -1; }
+  .tool__result { margin-top: 1rem; animation: fadeIn 0.3s ease-out; }
+  .result-card { background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 0.75rem; padding: 1.5rem; }
+  .result-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border-color); }
+  .result-row:last-child { border-bottom: none; }
+  .result-row--final { border-top: 2px solid var(--primary-500); padding-top: 1rem; margin-top: 0.5rem; font-weight: 700; color: var(--primary-500); }
+  .result-row--saving { color: var(--accent-500); font-weight: 600; }
+  .result-label { color: var(--text-secondary); font-size: 0.875rem; }
+  .result-value { font-weight: 600; color: var(--text-primary); }
+  .tool__note { margin-top: 1rem; font-size: 0.8125rem; color: var(--text-muted); }
+  .hidden { display: none; }
+
+  @media (max-width: 639px) {
+    .tool__form { grid-template-columns: 1fr; }
+    .btn--block { grid-column: auto; }
+  }
+</style>

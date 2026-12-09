@@ -1,0 +1,136 @@
+---
+title: "Conversor de Formato de Fecha: ISO, Unix, RFC, SQL y más"
+titleEn: "Date Format Converter: ISO, Unix, RFC, SQL and more"
+description: "Convierte fechas entre ISO 8601, RFC 2822/3339, Unix timestamp, SQL, formato EU/US y personalizado. Tokens estándar. Gratis."
+descriptionEn: "Convert dates between ISO 8601, RFC 2822/3339, Unix timestamp, SQL, EU/US format and custom. Standard tokens. Free."
+category: "conversores"
+categoryName: "Conversores"
+tags: ["convertir formato fecha", "iso 8601", "rfc 2822", "rfc 3339", "unix timestamp", "date format converter", "formato fecha", "parsear fecha"]
+date: "2026-09-14"
+author: "Equipo Solvya"
+tool: "date-format-converter"
+faqs:
+  - q:
+      es: "¿Qué formatos de entrada acepta?"
+      en: "What input formats does it accept?"
+    a:
+      es: "ISO 8601 (2024-01-15T10:30:00Z), timestamps Unix (segundos o ms), dd/MM/yyyy, MM/dd/yyyy, yyyy-MM-dd, yyyy.MM.dd y variantes con hora."
+      en: "ISO 8601 (2024-01-15T10:30:00Z), Unix timestamps (seconds or ms), dd/MM/yyyy, MM/dd/yyyy, yyyy-MM-dd, yyyy.MM.dd and variants with time."
+  - q:
+      es: "¿Qué zona horaria usa?"
+      en: "What time zone does it use?"
+    a:
+      es: "Por defecto usa la zona horaria local de tu navegador. Puedes cambiar a UTC o 'auto' (detecta del string de entrada si trae offset)."
+      en: "By default it uses your browser's local time zone. You can switch to UTC or 'auto' (detects from input string if it has an offset)."
+  - q:
+      es: "¿Puedo crear mi propio formato?"
+      en: "Can I create my own format?"
+    a:
+      es: "Sí. Elige 'Personalizado' y escribe tu patrón con tokens: yyyy, MM, dd, HH, mm, ss, SSS, a, xxx, EEE, MMM, MMMM... Haz clic en los tokens de la guía para insertarlos."
+      en: "Yes. Choose 'Custom' and write your pattern with tokens: yyyy, MM, dd, HH, mm, ss, SSS, a, xxx, EEE, MMM, MMMM... Click the token guide to insert them."
+  - q:
+      es: "¿Qué formato de entrada usa por defecto?"
+      en: "What is the default input format?"
+    a:
+      es: "ISO 8601 (2024-01-15T10:30:00Z), timestamps Unix (segundos o ms), dd/MM/yyyy, MM/dd/yyyy, yyyy-MM-dd, yyyy.MM.dd y variantes con hora."
+      en: "ISO 8601 (2024-01-15T10:30:00Z), Unix timestamps (seconds or ms), dd/MM/yyyy, MM/dd/yyyy, yyyy-MM-dd, yyyy.MM.dd and variants with time."
+steps:
+  - title:
+      es: "Pega la fecha de origen"
+      en: "Paste the source date"
+    text:
+      es: "Introduce cualquier fecha compatible: ISO 8601, timestamp Unix, formato europeo o americano. El conversor detecta el formato automáticamente."
+      en: "Enter any supported date: ISO 8601, Unix timestamp, European or US format. The converter detects the format automatically."
+  - title:
+      es: "Elige la zona horaria"
+      en: "Choose the time zone"
+    text:
+      es: "Selecciona UTC, la zona local de tu navegador o el modo auto para respetar el offset incluido en la fecha original."
+      en: "Select UTC, your browser's local zone, or auto mode to respect the offset included in the original date."
+  - title:
+      es: "Copia el resultado que necesites"
+      en: "Copy the result you need"
+    text:
+      es: "Obtén al instante la fecha en ISO, RFC, SQL, Unix y formato personalizado, y copia el valor con un clic."
+      en: "Instantly get the date in ISO, RFC, SQL, Unix and custom format, and copy the value with one click."
+---
+
+## ¿Por qué la misma fecha se ve tan distinta?
+
+`2026-09-14`, `09/14/2026`, `14/09/2026`, `1789344000`, `2026-09-14T10:30:00Z` — todos representan el mismo instante, pero cada sistema habla su propio dialecto. Los navegadores esperan ISO 8601, las bases de datos guardan timestamps Unix, las APIs devuelven RFC 3339 y los usuarios escriben lo que les resulta natural. Convertir entre ellos a mano es una fuente constante de errores.
+
+## Principales formatos de fecha
+
+| Formato | Ejemplo | Dónde se usa |
+| ------ | ------- | --------------- |
+| **ISO 8601** | `2026-09-14T10:30:00Z` | APIs JSON, `<time>` de HTML, JavaScript moderno |
+| **RFC 3339** | `2026-09-14T10:30:00+00:00` | Estándares de internet, email, feeds Atom/RSS |
+| **RFC 2822** | `Mon, 14 Sep 2026 10:30:00 +0000` | Cabeceras de email y HTTP |
+| **Unix timestamp (s)** | `1789389000` | Bases de datos, logs, PHP, Python, APIs antiguas |
+| **Unix timestamp (ms)** | `1789389000000` | JavaScript (`Date.now()`), Java, APIs web modernas |
+| **SQL DATE** | `2026-09-14` | Columnas `DATE` de MySQL, PostgreSQL y SQLite |
+| **SQL DATETIME** | `2026-09-14 10:30:00` | `DATETIME` de MySQL, SQL Server |
+| **EU (dd/MM/yyyy)** | `14/09/2026` | Europa, Latinoamérica, entrada de usuario |
+| **US (MM/dd/yyyy)** | `09/14/2026` | Estados Unidos, entrada de usuario |
+| **Personalizado** | `Sep 14, 2026 10:30 AM` | Informes, interfaces, visualización localizada |
+
+## Zonas horarias: la trampa silenciosa
+
+Un timestamp **sin zona es ambiguo**. `2026-09-14 10:30:00` puede ser Madrid, Nueva York o UTC. Siempre:
+
+1. **Guarda en UTC** (ISO con `Z` o `+00:00`, o timestamp Unix).
+2. **Convierte a hora local solo para mostrar**.
+3. **Usa zonas IANA** (`Europe/Madrid`, `America/New_York`) en lugar de offsets fijos cuando sea posible, para gestionar el horario de verano automáticamente.
+
+## Guía rápida de tokens para formatos personalizados
+
+| Token | Significado | Ejemplo |
+| ----- | ------- | ------- |
+| `yyyy` | Año (4 dígitos) | `2026` |
+| `yy` | Año (2 dígitos) | `26` |
+| `MM` | Mes (01–12) | `09` |
+| `MMM` | Mes abreviado | `Sep` |
+| `MMMM` | Mes completo | `September` |
+| `dd` | Día (01–31) | `14` |
+| `HH` | Hora 24 h (00–23) | `10` |
+| `hh` | Hora 12 h (01–12) | `10` |
+| `mm` | Minutos (00–59) | `30` |
+| `ss` | Segundos (00–59) | `00` |
+| `SSS` | Milisegundos (000–999) | `000` |
+| `a` | AM/PM | `AM` |
+| `xxx` | Offset ±HH:mm | `+00:00` |
+| `ZZ` | Offset ±HHmm | `+0000` |
+| `X` | Segundos Unix | `1789389000` |
+| `x` | Milisegundos Unix | `1789389000000` |
+
+## Errores habituales al convertir
+
+1. **Mezclar segundos y milisegundos** — timestamps de 10 frente a 13 dígitos. Divide o multiplica por 1.000.
+2. **Asumir que la hora local es UTC** — especifica siempre la zona o usa `Z`/`+00:00`.
+3. **Ambigüedad día/mes** — `04/05/2026` es el 5 de abril (EE. UU.) o el 4 de mayo (UE). Usa ISO para intercambiar datos.
+4. **Olvidar el horario de verano** — los offsets fijos (`+02:00`) fallan en verano/invierno. Usa `Europe/Madrid`.
+5. **Parsear sin validar** — las fechas inválidas (`2026-02-30`) pueden redondearse en silencio o lanzar un error según la librería.
+
+## Tu conversor de formato de fecha online
+
+El [Conversor de Formato de Fecha](/herramienta/date-format-converter/) te permite:
+
+- Pegar cualquier formato compatible y ver al instante todos los demás.
+- Cambiar entre zonas horarias **UTC**, **local** y **detección automática**.
+- Crear **patrones de salida personalizados** haciendo clic en los tokens de la guía.
+- Copiar los resultados con un clic, sin reformatear a mano.
+
+## Referencia rápida: variantes ISO 8601
+
+| Variante | Ejemplo | Notas |
+| ------- | ------- | ----- |
+| Solo fecha | `2026-09-14` | `YYYY-MM-DD` |
+| Fecha + hora (UTC) | `2026-09-14T10:30:00Z` | `Z` = UTC |
+| Fecha + hora (offset) | `2026-09-14T10:30:00+02:00` | Offset explícito |
+| Fecha + hora (local) | `2026-09-14T10:30:00` | Sin zona = **local** (evítalo para guardar) |
+| Fecha de semana | `2026-W37-1` | Semana ISO (lun=1) |
+| Fecha ordinal | `2026-257` | Día del año |
+
+## Conclusión
+
+Los formatos de fecha son una capa de traducción, no un formato de almacenamiento. **Guarda como timestamp UTC (segundos o ms) o ISO 8601 con `Z`**, convierte en la entrada y la salida, y usa una herramienta fiable para evitar errores de un día o de una zona horaria. El conversor de arriba hace el trabajo pesado para que no tengas que memorizar cada dialecto.

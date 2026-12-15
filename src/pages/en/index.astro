@@ -5,9 +5,9 @@ import CalculatorCard from '../../components/CalculatorCard.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import AdSlot from '../../components/AdSlot.astro';
 
-import { SITE } from '../../data/site';
+import { SITE, HOME_SEO } from '../../data/site';
 import { langText } from '../../lib/i18n';
-import { websiteSchema } from '../../lib/seo';
+import { websiteSchema, collectionSchema } from '../../lib/seo';
 import { readingTimeFromFile, isEnArticlePath } from '../../lib/utils';
 import categories from '../../data/categories.json';
 import tools from '../../data/tools.json';
@@ -44,11 +44,20 @@ const featured = articles.filter((a) => a.data.featured).slice(0, 3);
 const latest = articles.slice(0, 8);
 
 const siteSchema = websiteSchema('en');
-const esTitle = SITE.description;
-const enDesc = `Solvya: health calculators, unit and currency converters, password generators, QR codes and more. Free, no sign-up.`;
+const homeCollection = collectionSchema({
+  name: SITE.name,
+  description: HOME_SEO.en.description,
+  url: `${SITE.url}/en/`,
+  lang: 'en',
+  items: categories.map((cat) => ({
+    name: cat.name.en,
+    url: `${SITE.url}/en/${cat.slug}/`,
+  })),
+});
 ---
-<BaseLayout title={SITE.name} description={enDesc} ogType="website" lang="en">
+<BaseLayout title={HOME_SEO.en.title} description={HOME_SEO.en.description} ogType="website" lang="en">
   <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(homeCollection)} />
 
   {/* ── Hero ── */}
   <section class="hero">

@@ -4,10 +4,11 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import CalculatorCard from '../../components/CalculatorCard.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import FAQSection from '../../components/FAQSection.astro';
 
 import { SITE } from '../../data/site';
 import { langText } from '../../lib/i18n';
-import { collectionSchema } from '../../lib/seo';
+import { collectionSchema, faqSchema } from '../../lib/seo';
 import { categoryFromPath, langBase, readingTimeFromFile, pick } from '../../lib/utils';
 import categories from '../../data/categories.json';
 import tools from '../../data/tools.json';
@@ -56,6 +57,14 @@ const catSchema = collectionSchema({
     ...catArticles.map((a) => ({ name: pick(a.data.titleEn || a.data.title, EN) || pick(a.data.title, EN) || a.url, url: `${SITE.url}/en${a.url}` })),
   ],
 });
+
+const catSchemas = [
+  JSON.stringify(catSchema),
+  JSON.stringify(faqSchema(category.faqs.map((f) => ({
+    question: pick(f.q, EN),
+    answer: pick(f.a, EN),
+  })))),
+];
 ---
 
 <BaseLayout
@@ -73,13 +82,15 @@ const catSchema = collectionSchema({
       <p class="category-header__desc">{category.desc.en}</p>
     </section>
 
-    <script type="application/ld+json" set:html={JSON.stringify(catSchema)} />
+    {catSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={schema} />
+    ))}
 
     {/* ── Useful category introduction ── */}
     <section class="section container">
       <div class="category-intro">
         <p class="category-intro__text" data-lang-region="en">
-          {pick(category.desc, EN)}
+          {pick(category.intro, EN)}
         </p>
         <ul class="category-intro__tools">
           {catTools.map((t) => (
@@ -102,6 +113,13 @@ const catSchema = collectionSchema({
     </section>
 
     <AdSlot slot="tool" />
+
+    <section class="section container">
+      <h2 class="section__title">{langText(EN, 'howToChoose')}</h2>
+      <p>{pick(category.choose, EN)}</p>
+    </section>
+
+    <FAQSection faqs={category.faqs} lang="en" />
 
     {catArticles.length > 0 && (
       <section class="section">

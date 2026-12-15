@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE } from '../data/site';
 import { langText } from '../lib/i18n';
 import { readingTimeFromFile, pick, isEnArticlePath } from '../lib/utils';
+import { normalize } from '../lib/search.js';
 import ArticleCard from '../components/ArticleCard.astro';
 import categories from '../data/categories.json';
 
@@ -30,18 +31,21 @@ for (const [filePath, mod] of Object.entries(allModules)) {
 allArticles.sort((a, b) => String(b.data.date ?? '').localeCompare(String(a.data.date ?? '')));
 
 // SSR fallback: sin query, mostrar todos los artículos (para acceso directo sin JS)
-const q = (Astro.url.searchParams.get('q') || '').trim().toLowerCase();
+const q = (Astro.url.searchParams.get('q') || '').trim();
+const nq = normalize(q);
 const ssrResults = q
   ? allArticles.filter((a) => {
-      const haystack = [
+      const haystack = normalize([
         a.data.title || '',
         a.data.titleEn || '',
         a.data.description || '',
         a.data.descriptionEn || '',
         a.data.category?.es || '',
-        a.data.category?.en || ''
-      ].join(' ').toLowerCase();
-      return haystack.includes(q);
+        a.data.category?.en || '',
+        (a.data.tags || []).join(' '),
+        (a.data.claves || []).join(' ')
+      ].join(' '));
+      return nq.split(/\s+/).every((token) => haystack.includes(token));
     })
   : allArticles;
 ---
@@ -71,6 +75,9 @@ const ssrResults = q
   </div>
 
   <script>
+    import { searchIndex } from '../lib/search.js';
+    import { trackSearch } from '../lib/analytics.js';
+
     (function () {
       const params = new URLSearchParams(window.location.search);
       const q = (params.get('q') || '').trim().toLowerCase();
@@ -84,6 +91,7 @@ const ssrResults = q
       const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
       if (queryEl) queryEl.textContent = q;
+      if (q) trackSearch(q);
 
       // Sin query: ocultar todo
       if (!q) {
@@ -108,18 +116,7 @@ const ssrResults = q
         })
         .then((entries) => {
           if (!Array.isArray(entries)) throw new Error('Índice inválido');
-          const needle = q;
-          const matches = entries.filter((e) => {
-            if (!e) return false;
-            const haystack = [
-              e.text || '',
-              e.titleEs || '',
-              e.titleEn || '',
-              e.descEs || '',
-              e.descEn || ''
-            ].join(' ').toLowerCase();
-            return !e.url.startsWith('/en/') && haystack.includes(needle);
-          });
+          const matches = searchIndex(entries, q, lang === 'en' ? 'en' : 'es');
 
           if (matches.length === 0) {
             if (emptyEl) emptyEl.removeAttribute('hidden');

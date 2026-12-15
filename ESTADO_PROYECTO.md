@@ -1,6 +1,6 @@
 # Estado del proyecto — Solvya
 
-> **Última actualización:** 2026-12-04  
+> **Última actualización:** 2026-12-15  
 > **Proyecto:** `solvya-main` (Astro 7, estático, Cloudflare Pages)  
 > **Dominio actual:** `https://solvya.pages.dev` (proyecto de pruebas)
 
@@ -16,7 +16,7 @@
 | Búsqueda | ✅ OK | `dist/search-index.json` con 176 entradas; solo indexa URL EN de artículo si existe `.en.mdx`. |
 | Cookies/Consent | ✅ Base OK | Consent Mode v2 `denied` por defecto; GA4/AdSense no se cargan sin consentimiento e IDs reales; revocación limpia cookies `_ga*`. |
 | Legal base | 🟡 Parcial | Privacidad, aviso legal, términos y contacto presentes. Falta cerrar antes de comercializar/activar AdSense. Ver `AUDITORIA_LEGAL.md`. |
-| Producción | ⚠️ Desfasada | `solvya.pages.dev` servía sitemap antiguo (181 URLs, sin `descuento`). El build local actual genera 196 URLs. **Hace falta redesplegar**. |
+| Producción | ✅ Alineada (verificado 2026-12-15) | `solvya.pages.dev` servía un sitemap con 196 URLs, igual que el build local. Tras los cambios de esta sesión **hay que redesplegar** para publicarlos. |
 
 > **Límite de la verificación:** el smoke test confirma carga/render/errores JS básicos. No certifica corrección matemática/lógica de cada cálculo ante todos los casos borde, ni accesibilidad/UX móvil completa.
 
@@ -31,6 +31,26 @@
 - **`JwtGenerator.astro`**: corregido `[object Object]` en valores por defecto de header/payload.
 - **`DiscountCalculator.astro`**: detección de idioma por URL cuando no recibe `lang`, corrección `novalut` → `novalidate`, limpieza de import no usado.
 - **`src/pages/en/herramienta/[slug].astro`**: registrado `DiscountCalculator` (faltaba en el mapa EN).
+
+## 2b. Correcciones 2026-12-15 (auditoría SEO)
+
+- **Dominio centralizado:** nuevo `src/data/site-url.js` con `SITE_URL`; lo importan `astro.config.mjs` y `src/data/site.js`.
+- **`robots.txt` dinámico:** reemplazado `public/robots.txt` por `src/pages/robots.txt.ts`, que apunta a `sitemap-index.xml` usando el `site` de Astro.
+- **`<link rel="sitemap">`** añadido al `<head>` en `BaseLayout.astro`.
+- **Valor por defecto del QR** ahora usa `SITE.url` en lugar de una URL escrita a mano.
+- **JSON-LD válido:** las páginas de artículo emitían varios objetos en un mismo `<script>`; ahora emiten un `<script>` por esquema (94 páginas corregidas).
+- **Títulos y descripciones únicos:** 6 pares herramienta/artículos compartían título y descripción; se diferenciaron los artículos (ES/EN).
+- **Fechas de revisión:** 18 artículos de salud/finanzas (36 archivos ES/EN) añaden `updated` igual a su `date` real; no se inventaron fechas posteriores.
+- **Erratas:** «generates» → «genera» y «Monta final» → «Monto final» en `guia-interes-compuesto`.
+- **Textos legales:** privacidad ES/EN ya no afirma que GA4/AdSense están activos.
+- **Publicidad:** `AdSlot.astro` solo genera `<ins adsbygoogle>` si hay client y slot reales; `ads.txt` queda como plantilla comentada.
+- **Buscador corregido:** la página EN llamaba a `trackSearch` sin importarlo dentro del `<script>` (`ReferenceError`, sin resultados). Nueva lógica compartida en `src/lib/search.js`: búsqueda insensible a acentos, por términos y con filtro por idioma de URL. El fallback SSR de EN apunta ahora a URLs `/en/`. 12/12 consultas de prueba correctas.
+- **Paridad ES/EN corregida:** `en/herramienta/[slug].astro` usaba un glob `../../content` que no encontraba artículos (debía ser `../../../content`); por eso faltaban «About this tool» y «How to use». Se sincronizaron `tool`/`steps` en 34 `.en.mdx` desde sus homólogos ES. Ahora 37/41 herramientas tienen «Cómo usar» en ambos idiomas y las categorías EN muestran las mismas tarjetas de artículo.
+- **Contenido ampliado:** `src/data/tool-guides.js` + `ToolGuide.astro` añaden «Guía rápida» (cómo se calcula, ejemplo, interpretación y limitaciones) a 41/41 herramientas en ES y EN. Las 4 categorías incluyen introducción, criterio de elección y 3 FAQs con `FAQPage` en ambos idiomas. Contenido basado en las fórmulas reales de `src/lib/`, sin texto genérico ni fuentes inventadas.
+- **SEO de portada:** `HOME_SEO` centraliza título y descripción únicos (ES/EN), el H1 incluye palabras clave y se añade `CollectionPage` además de `WebSite`. Desaparece el último título duplicado («Solvya» en ambas home).
+- **Verificación:** `npm run build` (200 páginas), `npm test` (193/193), 18/18 comprobaciones automáticas de SEO técnico y 12/12 casos del buscador ES/EN.
+
+Detalle completo: `SEO_AUDIT.md`, `SEO_KEYWORD_MAP.md` y `SEO_FINAL_REPORT.md`.
 
 ## 3. Pendientes
 

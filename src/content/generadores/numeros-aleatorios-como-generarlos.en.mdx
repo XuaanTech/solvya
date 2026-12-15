@@ -4,6 +4,27 @@ title: "How to Generate Secure and True Random Numbers"
 description: "Learn how to generate secure random numbers with the Web Crypto API. Discover the difference between pseudo and cryptographic randomness and when each matters."
 category: generadores
 date: 2026-09-14
+tool: numeros-aleatorios
+steps:
+  - title:
+      es: "Define el rango de números"
+      en: "Define the number range"
+    text:
+      es: "Establece el valor mínimo y máximo del intervalo. Por ejemplo, para un sorteo entre 1 y 100, configura el mínimo en **1** y el máximo en **100**. El generador creará números dentro de este rango."
+      en: "Set the minimum and maximum values of the range. For example, for a raffle between 1 and 100, set the minimum to **1** and the maximum to **100**. The generator will create numbers within this range."
+  - title:
+      es: "Elige el modo de generación"
+      en: "Choose the generation mode"
+    text:
+      es: "Selecciona entre **con repetición** (el mismo número puede salir más de una vez) o **sin repetición** (cada número es único). Para sorteos y rifas, elige sin repetición. Para simulaciones y dados, con repetición."
+      en: "Choose between **with repetition** (the same number can appear more than once) or **without repetition** (each number is unique). For raffles and draws, choose no repeat. For simulations and dice rolls, choose with repetition."
+  - title:
+      es: "Genera y verifica el resultado"
+      en: "Generate and verify the result"
+    text:
+      es: "Haz clic en generar y el algoritmo criptográfico producirá tu número. Puedes generar tantos números como necesites y verificar que cumplen con el rango y el modo seleccionados."
+      en: "Click generate and the cryptographic algorithm will produce your number. You can generate as many numbers as you need and verify they meet the range and mode you selected."
+
 ---
 
 When you are organizing a raffle, building a game, or running a scientific study, you need numbers that are **truly unpredictable**. Guessing by hand is not enough — the integrity of the result depends entirely on how the numbers are generated. A weak generator can ruin a lottery, compromise a password, or invalidate a statistical experiment.

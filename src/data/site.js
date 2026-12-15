@@ -1,7 +1,9 @@
+import { SITE_URL } from './site-url.js';
+
 export const SITE = {
   name: 'Solvya',
   shortName: 'Solvya',
-  url: 'https://solvya.pages.dev',
+  url: SITE_URL,
   description: 'Solvya: calculadoras de salud, conversores de unidades y divisas, generadores de contraseñas, códigos QR y más. Gratis, sin registro.',
   email: 'xuaninformatica@gmail.com',
   author: 'Equipo Solvya',
@@ -18,6 +20,18 @@ export const SITE = {
   },
 };
 
+/** Metadatos específicos de la portada (el title se completará con «| Solvya»). */
+export const HOME_SEO = {
+  es: {
+    title: 'Calculadoras y herramientas online gratis',
+    description: 'Calculadoras de salud, conversores de unidades y divisas, generadores de contraseñas y QR, y herramientas financieras. Gratis, sin registro y sin enviar datos.',
+  },
+  en: {
+    title: 'Free online calculators and tools',
+    description: 'Health calculators, unit and currency converters, password and QR generators, and finance tools. Free, no sign-up and all processed in your browser.',
+  },
+};
+
 // ── i18n dictionary ──────────────────────────────────────────
 export const I18N = {
   es: {
@@ -26,7 +40,7 @@ export const I18N = {
     langFlag: '🇪🇸',
     nav: { home: 'Inicio', calculadoras: 'Calculadoras', blog: 'Blog', about: 'Sobre nosotros', search: 'Buscar' },
     hero: {
-      title: 'Solvya',
+      title: 'Solvya: calculadoras y herramientas online',
       highlight: 'gratis y sin registro',
       subtitle: 'Calculadoras de salud, conversores, generadores y herramientas financieras. Todo en tu navegador, sin enviar datos.',
       cta: 'Ver herramientas',
@@ -38,6 +52,7 @@ export const I18N = {
     homeFeatured: 'Artículos destacados',
     homeLatest: 'Últimos artículos',
     homeViewAll: 'Ver todos →',
+    howToChoose: 'Cómo elegir una herramienta',
     toolDisclaimer: {
       health: '⚠️ Esta calculadora es orientativa. No sustituye el diagnóstico ni el consejo de un profesional sanitario.',
       finance: '⚠️ Tasas orientativas: los resultados son estimaciones. Consulta con un asesor financiero para decisiones importantes.',
@@ -69,7 +84,7 @@ export const I18N = {
       disclaimer: 'Las herramientas y artículos son orientativos. No sustituyen el asesoramiento de un profesional cualificado.',
     },
     disclaimer: { title: 'Aviso legal', text: 'La información de este sitio es solo educativa y orientativa.' },
-    terms: { title: 'Términos de uso' },
+    terms: { title: 'Términos de uso', description: 'Condiciones de uso de Solvya: herramientas gratuitas, uso responsable y limitación de responsabilidad.' },
     privacy: { title: 'Política de privacidad' },
     cookie: {
       title: '🍪 Cookies y privacidad',
@@ -686,8 +701,8 @@ export const I18N = {
     langFlag: '🇬🇧',
     nav: { home: 'Home', calculadoras: 'Calculators', blog: 'Blog', about: 'About', search: 'Search' },
     hero: {
-      title: 'Solvya',
-      highlight: 'free and no sign-up',
+      title: 'Solvya: free online calculators and tools',
+      highlight: 'no sign-up required',
       subtitle: 'Health calculators, converters, generators and financial tools. All in your browser, no data sent.',
       cta: 'View tools',
       ctaBlog: 'Read articles',
@@ -698,6 +713,7 @@ export const I18N = {
     homeFeatured: 'Featured articles',
     homeLatest: 'Latest articles',
     homeViewAll: 'View all →',
+    howToChoose: 'How to choose a tool',
     toolDisclaimer: {
       health: '⚠️ This calculator is for guidance only. It does not replace medical diagnosis or advice from a healthcare professional.',
       finance: '⚠️ Reference rates: results are estimates. Consult a financial advisor for important decisions.',
@@ -729,7 +745,7 @@ export const I18N = {
       disclaimer: 'Tools and articles are for guidance only. They do not replace advice from a qualified professional.',
     },
     disclaimer: { title: 'Legal disclaimer', text: 'The information on this site is educational and informational only.' },
-    terms: { title: 'Terms of use' },
+    terms: { title: 'Terms of use', description: 'Terms of use for Solvya: free tools, responsible use and limitation of liability.' },
     privacy: { title: 'Privacy policy' },
     cookie: {
       title: '🍪 Cookies & Privacy',

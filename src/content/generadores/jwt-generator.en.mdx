@@ -1,10 +1,31 @@
 ---
 lang: en
-title: "Online JWT (JSON Web Token) Generator"
-description: "Generate and decode JWTs signed with HS256/384/512. Customizable JSON header and payload. Local and secure."
+title: "What Is a JWT and How Does It Work"
+description: "How a JSON Web Token works: header, payload and signature structure, common uses and precautions."
 category: "generadores"
 date: "2026-09-14"
 author: "Equipo Solvya"
+tool: "jwt-generator"
+steps:
+  - title:
+      es: "Define el header y el payload"
+      en: "Define header and payload"
+    text:
+      es: "Escribe el header (típicamente {\"alg\": \"HS256\", \"typ\": \"JWT\"}) y el payload con tus claims (sub, exp, iat, roles, etc.) en formato JSON válido."
+      en: "Write the header (typically {\"alg\": \"HS256\", \"typ\": \"JWT\"}) and the payload with your claims (sub, exp, iat, roles, etc.) in valid JSON format."
+  - title:
+      es: "Elige algoritmo y clave secreta"
+      en: "Choose algorithm and secret key"
+    text:
+      es: "Selecciona HS256, HS384 o HS512 e introduce tu clave secreta. La firma se genera en tu navegador con Web Crypto API."
+      en: "Select HS256, HS384 or HS512 and enter your secret key. The signature is generated in your browser using Web Crypto API."
+  - title:
+      es: "Genera o decodifica"
+      en: "Generate or decode"
+    text:
+      es: "Pulsa 'Generar JWT' para obtener el token firmado completo, o pega un JWT existente y pulsa 'Decodificar' para ver header y payload sin validar firma."
+      en: "Click 'Generate JWT' to get the complete signed token, or paste an existing JWT and click 'Decode' to view header and payload without validating the signature."
+
 ---
 
 <article>

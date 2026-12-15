@@ -4,6 +4,32 @@ title: "Hash & Checksum Generator: MD5, SHA-1, SHA-256, SHA-512, CRC32"
 description: "Calculate cryptographic hashes (MD5, SHA-1, SHA-256, SHA-384, SHA-512, RIPEMD-160, BLAKE2b) and checksums (CRC32, CRC32C, Adler-32) from text or files. Compare integrity, verify downloads, sign data. 100 % client-side (Web Crypto API / WASM), no file uploads."
 category: generadores
 date: 2026-09-13
+steps:
+  - title:
+      es: "Selecciona la entrada: Texto o Archivo"
+      en: "Select input: Text or File"
+    text:
+      es: "Pega texto directamente o arrastra/sube un archivo (múltiples permitidos). Para archivos > 100 MB, el procesamiento por chunks evita bloquear la UI."
+      en: "Paste text directly or drag/upload a file (multiple allowed). For files > 100 MB, chunked processing avoids UI blocking."
+  - title:
+      es: "Elige el/los algoritmo(s)"
+      en: "Choose algorithm(s)"
+    text:
+      es: "Criptográficos: MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3-256, SHA3-512, BLAKE2b, RIPEMD-160. Checksums: CRC32, CRC32C (Castagnoli), Adler-32. HMAC: añade clave secreta para SHA-256/512."
+      en: "Cryptographic: MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA3-256, SHA3-512, BLAKE2b, RIPEMD-160. Checksums: CRC32, CRC32C (Castagnoli), Adler-32. HMAC: add secret key for SHA-256/512."
+  - title:
+      es: "Copia o exporta resultados"
+      en: "Copy or export results"
+    text:
+      es: "Cada hash se muestra en hex (minúsculas) y base64. Botón copiar individual o 'Copiar todo'. Exporta JSON/CSV con nombre de archivo, algoritmo, hash, tamaño, timestamp."
+      en: "Each hash shown in hex (lowercase) and base64. Individual copy or 'Copy all'. Export JSON/CSV with filename, algorithm, hash, size, timestamp."
+  - title:
+      es: "Compara (opcional)"
+      en: "Compare (optional)"
+    text:
+      es: "Pega el hash esperado (del vendor, `.sha256sum`, release notes). El comparador marca **✅ Coincide** / **❌ Difiere** carácter a carácter."
+      en: "Paste the expected hash (from vendor, `.sha256sum`, release notes). Comparator shows **✅ Match** / **❌ Diff** character by character."
+
 ---
 
 A **hash** is a fixed-length "digital fingerprint" that uniquely identifies content. Our **hash & checksum generator** computes **cryptographic and integrity algorithms** on **text or files** — **100 % in your browser**, **no uploads**, **works offline**.

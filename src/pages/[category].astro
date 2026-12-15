@@ -4,10 +4,11 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AdSlot from '../components/AdSlot.astro';
 import CalculatorCard from '../components/CalculatorCard.astro';
 import ArticleCard from '../components/ArticleCard.astro';
+import FAQSection from '../components/FAQSection.astro';
 
 import { SITE } from '../data/site';
 import { langText } from '../lib/i18n';
-import { collectionSchema } from '../lib/seo';
+import { collectionSchema, faqSchema } from '../lib/seo';
 import { categoryFromPath, langBase, readingTimeFromFile, pick, isEnArticlePath } from '../lib/utils';
 import categories from '../data/categories.json';
 import tools from '../data/tools.json';
@@ -55,6 +56,14 @@ const catSchema = collectionSchema({
     ...catArticles.map((a) => ({ name: pick(a.data.title, es) || a.url, url: `${SITE.url}${a.url}` })),
   ],
 });
+
+const catSchemas = [
+  JSON.stringify(catSchema),
+  JSON.stringify(faqSchema(category.faqs.map((f) => ({
+    question: pick(f.q, es),
+    answer: pick(f.a, es),
+  })))),
+];
 ---
 
 <BaseLayout
@@ -78,13 +87,15 @@ const catSchema = collectionSchema({
       </p>
     </section>
 
-    <script type="application/ld+json" set:html={JSON.stringify(catSchema)} />
+    {catSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={schema} />
+    ))}
 
     {/* ── Introducción útil de categoría ── */}
     <section class="section container">
       <div class="category-intro">
         <p class="category-intro__text" data-lang-region="es">
-          {pick(category.desc, es)}
+          {pick(category.intro, es)}
         </p>
         <ul class="category-intro__tools">
           {catTools.map((t) => (
@@ -110,6 +121,13 @@ const catSchema = collectionSchema({
     </section>
 
     <AdSlot slot="tool" />
+
+    <section class="section container">
+      <h2 class="section__title" data-i18n="howToChoose">{langText(es, 'howToChoose')}</h2>
+      <p>{pick(category.choose, es)}</p>
+    </section>
+
+    <FAQSection faqs={category.faqs} lang="es" />
 
     {catArticles.length > 0 && (
       <section class="section">

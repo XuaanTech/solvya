@@ -1,0 +1,39 @@
+---
+import { TOOL_GUIDES } from '../data/tool-guides';
+
+interface Props {
+  slug: string;
+  lang?: 'es' | 'en';
+}
+const { slug, lang = 'es' } = Astro.props;
+const guide = TOOL_GUIDES[slug]?.[lang];
+
+const labels = lang === 'en'
+  ? {
+      title: 'Quick guide',
+      how: 'How it works',
+      example: 'Practical example',
+      interpret: 'How to read the result',
+      limits: 'Limitations and warnings',
+    }
+  : {
+      title: 'Guía rápida',
+      how: 'Cómo se calcula',
+      example: 'Ejemplo práctico',
+      interpret: 'Cómo interpretar el resultado',
+      limits: 'Limitaciones y advertencias',
+    };
+---
+{guide && (
+  <section class="section tool-guide prose">
+    <h2 class="section__title">{labels.title}</h2>
+    <h3>{labels.how}</h3>
+    <p>{guide.how}</p>
+    <h3>{labels.example}</h3>
+    <p>{guide.example}</p>
+    <h3>{labels.interpret}</h3>
+    <p>{guide.interpret}</p>
+    <h3>{labels.limits}</h3>
+    <p>{guide.limits}</p>
+  </section>
+)}

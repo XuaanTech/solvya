@@ -10,6 +10,28 @@
       "es": "Calculadoras de IMC, calorías, ovulación y embarazo. Herramientas para cuidar tu bienestar.",
       "en": "BMI, calories, ovulation and pregnancy calculators. Tools to take care of your wellbeing."
     },
+    "intro": {
+      "es": "Esta categoría reúne calculadoras que convierten medidas corporales y hábitos en indicadores fáciles de interpretar: índice de masa corporal, porcentaje de grasa, gasto energético, hidratación, sueño y frecuencia cardíaca. Cada herramienta indica el método utilizado —Mifflin-St Jeor, US Navy, Karvonen, Naegele o el correspondiente— para que sepas de dónde sale cada cifra. Ninguna sustituye una valoración sanitaria.",
+      "en": "This category brings together calculators that turn body measurements and habits into easy-to-interpret indicators: body mass index, body fat percentage, energy expenditure, hydration, sleep and heart rate. Every tool states the method it uses —Mifflin-St Jeor, US Navy, Karvonen, Naegele or the corresponding one— so you can see where each figure comes from. None of them replaces a medical assessment."
+    },
+    "choose": {
+      "es": "Elige según lo que quieras estimar: IMC o grasa corporal para composición corporal; calorías quemadas y macros para nutrición; agua y sueño para hábitos diarios; zonas cardíacas para entrenamiento; peso ideal y embarazo como referencias con métodos concretos. Si un resultado te genera dudas, abre el artículo vinculado: explica rangos, límites y precauciones antes de aplicarlo.",
+      "en": "Choose according to what you want to estimate: BMI or body fat for body composition; calories burned and macros for nutrition; water and sleep for daily habits; heart rate zones for training; ideal weight and pregnancy as references based on specific methods. If a result raises questions, open the linked article: it explains ranges, limits and precautions before you act on it."
+    },
+    "faqs": [
+      {
+        "q": { "es": "¿Estas calculadoras dan un diagnóstico médico?", "en": "Do these calculators provide a medical diagnosis?" },
+        "a": { "es": "No. Ofrecen estimaciones orientativas a partir de fórmulas publicadas. No tienen en cuenta antecedentes, medicación ni circunstancias individuales; consulta a un profesional ante cualquier duda.", "en": "No. They provide indicative estimates based on published formulas. They do not account for medical history, medication or individual circumstances; consult a professional if you have any doubt." }
+      },
+      {
+        "q": { "es": "¿Qué ocurre con los datos que introduzco?", "en": "What happens to the data I enter?" },
+        "a": { "es": "Los cálculos se realizan en tu navegador. Los valores no se envían a ningún servidor ni se almacenan.", "en": "Calculations run in your browser. The values are neither sent to any server nor stored." }
+      },
+      {
+        "q": { "es": "¿Por qué dos métodos pueden dar resultados distintos?", "en": "Why can two methods give different results?" },
+        "a": { "es": "Cada fórmula usa variables y supuestos diferentes (por ejemplo, peso ideal según Robinson, Miller, Devine o Hamwi). Por eso se muestra un rango de referencia en lugar de una cifra única.", "en": "Each formula uses different variables and assumptions (for example, ideal weight according to Robinson, Miller, Devine or Hamwi). That is why a reference range is shown instead of a single figure." }
+      }
+    ],
     "seo": {
       "title": {
         "es": "Herramientas de Salud y Calculadoras Gratis",
@@ -32,6 +54,28 @@
       "es": "Convierte unidades de medida, divisas y colores de un formato a otro al instante.",
       "en": "Convert measurement units, currencies and colors from one format to another instantly."
     },
+    "intro": {
+      "es": "Aquí encontrarás conversiones de uso cotidiano y técnico: longitud, masa, temperatura, volumen, velocidad, almacenamiento digital, tiempo, divisas, colores, fechas y sistemas numéricos. Todas se resuelven en el navegador y muestran la equivalencia de forma inmediata, con las unidades identificadas para evitar confusiones entre sistemas métrico, imperial y binario.",
+      "en": "Here you will find everyday and technical conversions: length, mass, temperature, volume, speed, digital storage, time, currencies, colors, dates and number systems. All of them run in the browser and show the result immediately, with units clearly labelled to avoid confusion between metric, imperial and binary systems."
+    },
+    "choose": {
+      "es": "Para medidas físicas usa el conversor de unidades o los conversores específicos de velocidad, almacenamiento y tiempo. Para colores, elige entre HEX, RGB y HSL; para fechas, timestamp o formatos ISO/RFC/SQL; para números, el conversor de bases, números en letras o números romanos. El conversor de divisas muestra tasas de referencia: no sustituye el tipo de cambio de tu banco.",
+      "en": "For physical measures use the unit converter or the dedicated speed, storage and time converters. For colors, choose between HEX, RGB and HSL; for dates, timestamp or ISO/RFC/SQL formats; for numbers, the number bases, numbers to words or Roman numerals converters. The currency converter shows reference rates: it does not replace your bank's exchange rate."
+    },
+    "faqs": [
+      {
+        "q": { "es": "¿Acepta decimales con coma?", "en": "Does it accept decimals with a comma?" },
+        "a": { "es": "Sí. Puedes escribir 1,5 o 1.5 indistintamente en la mayoría de los conversores.", "en": "Yes. You can enter 1.5 or 1,5 interchangeably in most converters." }
+      },
+      {
+        "q": { "es": "¿Las tasas de divisas son oficiales?", "en": "Are the currency rates official?" },
+        "a": { "es": "No. Son tasas de referencia orientativas actualizadas periódicamente, pensadas para estimaciones y no para operaciones bancarias reales.", "en": "No. They are indicative reference rates updated periodically, meant for estimates rather than real banking transactions." }
+      },
+      {
+        "q": { "es": "¿KB equivale a KiB?", "en": "Is KB the same as KiB?" },
+        "a": { "es": "No. KB/MB/GB usan base 1000 (decimal) y KiB/MiB/GiB usan base 1024 (binario). El conversor lo indica en cada resultado.", "en": "No. KB/MB/GB use base 1000 (decimal) while KiB/MiB/GiB use base 1024 (binary). The converter labels this in every result." }
+      }
+    ],
     "seo": {
       "title": {
         "es": "Conversores Online Gratis: Unidades, Divisas y Colores",
@@ -54,6 +98,28 @@
       "es": "Genera contraseñas seguras, códigos QR y hashes criptográficos online.",
       "en": "Generate secure passwords, QR codes and cryptographic hashes online."
     },
+    "intro": {
+      "es": "Esta categoría incluye herramientas que crean o transforman datos sin enviarlos a ningún servidor: contraseñas y frases de paso, UUID, números aleatorios, códigos QR y de barras, hashes, tokens JWT, formateo y validación de JSON, pruebas de expresiones regulares y texto de relleno. Cuando interviene aleatoriedad o criptografía se usa la Web Crypto API del navegador.",
+      "en": "This category includes tools that create or transform data without sending it to any server: passwords and passphrases, UUIDs, random numbers, QR and barcodes, hashes, JWT tokens, JSON formatting and validation, regular expression testing and placeholder text. When randomness or cryptography is involved, the browser's Web Crypto API is used."
+    },
+    "choose": {
+      "es": "Para seguridad, usa el generador de contraseñas, UUID o números aleatorios; para compartir enlaces o datos, el generador de QR o de código de barras; para desarrollo, hash, JWT, JSON y regex; para maquetar, el generador de Lorem ipsum. Cada herramienta explica sus opciones y muestra el resultado antes de que lo copies o descargues.",
+      "en": "For security, use the password, UUID or random number generators; for sharing links or data, the QR or barcode generator; for development, hash, JWT, JSON and regex; for mockups, the Lorem ipsum generator. Each tool explains its options and shows the result before you copy or download it."
+    },
+    "faqs": [
+      {
+        "q": { "es": "¿Se guardan las contraseñas o los textos que genero?", "en": "Are the passwords or texts I generate stored?" },
+        "a": { "es": "No. Todo el proceso ocurre en tu navegador; el resultado se muestra en pantalla y no se envía ni se conserva en servidores.", "en": "No. The whole process happens in your browser; the result is displayed on screen and is neither sent nor stored on servers." }
+      },
+      {
+        "q": { "es": "¿Puedo revertir un hash?", "en": "Can a hash be reversed?" },
+        "a": { "es": "No. Un hash es una función unidireccional: sirve para comparar, no para recuperar el texto original. MD5 y SHA-1 no deben usarse para contraseñas.", "en": "No. A hash is a one-way function: it is for comparison, not for recovering the original text. MD5 and SHA-1 must not be used for passwords." }
+      },
+      {
+        "q": { "es": "¿Los números aleatorios son seguros?", "en": "Are the random numbers secure?" },
+        "a": { "es": "Sí. Se generan con Web Crypto API, que toma entropía del sistema operativo, en lugar de Math.random.", "en": "Yes. They are generated with the Web Crypto API, which takes entropy from the operating system, instead of Math.random." }
+      }
+    ],
     "seo": {
       "title": {
         "es": "Generadores Online Gratis: Contraseñas, QR y Hash",
@@ -76,6 +142,28 @@
       "es": "Calculadoras de IVA, interés compuesto y más para organizar tus cuentas.",
       "en": "VAT, compound interest and more calculators to get your accounts in order."
     },
+    "intro": {
+      "es": "Esta categoría reúne calculadoras para gestiones económicas habituales: IVA, porcentajes y descuentos, propinas repartidas entre varias personas, interés simple y compuesto, cuotas de préstamo con distintos sistemas de amortización y pérdida de poder adquisitivo por inflación. Cada resultado indica qué fórmula se ha aplicado y qué supuestos se han usado.",
+      "en": "This category brings together calculators for everyday financial tasks: VAT, percentages and discounts, tips split among several people, simple and compound interest, loan payments under different amortization systems and loss of purchasing power due to inflation. Every result states which formula was applied and which assumptions were used."
+    },
+    "choose": {
+      "es": "Usa la calculadora de IVA para añadir o quitar impuestos sobre una base; porcentaje y descuento para comparar precios; propina para repartir una cuenta; interés simple o compuesto para ahorro e inversión; préstamo para estimar cuotas; e inflación para comparar el valor del dinero entre años. Los resultados son orientativos y no sustituyen el asesoramiento financiero.",
+      "en": "Use the VAT calculator to add or remove tax from a net amount; percentage and discount to compare prices; tip to split a bill; simple or compound interest for savings and investment; loan to estimate payments; and inflation to compare the value of money across years. Results are indicative and do not replace financial advice."
+    },
+    "faqs": [
+      {
+        "q": { "es": "¿Los resultados son exactos?", "en": "Are the results exact?" },
+        "a": { "es": "Son estimaciones calculadas con fórmulas estándar y tipos de referencia. No incluyen comisiones, impuestos adicionales ni condiciones concretas de cada entidad.", "en": "They are estimates calculated with standard formulas and reference rates. They exclude fees, additional taxes and the specific terms of each institution." }
+      },
+      {
+        "q": { "es": "¿Qué sistema de amortización usa la calculadora de préstamos?", "en": "Which amortization system does the loan calculator use?" },
+        "a": { "es": "Puedes elegir entre sistema francés (cuota fija), alemán (capital constante) y americano (solo intereses con amortización final).", "en": "You can choose between the French system (fixed payment), German system (constant principal) and American system (interest-only with a final payment)." }
+      },
+      {
+        "q": { "es": "¿Introduzco datos personales?", "en": "Do I enter personal data?" },
+        "a": { "es": "No. Las cifras se procesan en el navegador y no se envían a ningún servidor.", "en": "No. Figures are processed in the browser and are never sent to a server." }
+      }
+    ],
     "seo": {
       "title": {
         "es": "Herramientas Financieras y Calculadoras Gratis",

@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { SITE_URL } from './src/data/site-url.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const CONTENT_DIR = join(ROOT, 'src', 'content');
@@ -186,7 +187,7 @@ function buildLastmodMap() {
 const lastmodMap = buildLastmodMap();
 
 export default defineConfig({
-  site: 'https://solvya.pages.dev',
+  site: SITE_URL,
   trailingSlash: 'always',
   prefetch: true,
   integrations: [

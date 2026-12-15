@@ -162,7 +162,9 @@ const relatedPosts = esOnlyEntries(Object.entries(allModules))
       )}
     </header>
 
-    <script type="application/ld+json" set:html={schemas.join('\n')} />
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={schema} />
+    ))}
 
     <ArticleDisclaimer lang="es" />
 

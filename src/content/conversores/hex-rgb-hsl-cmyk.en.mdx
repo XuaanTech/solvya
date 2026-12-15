@@ -4,6 +4,27 @@ title: "HEX, RGB, HSL and CMYK: Complete Conversion for Design and Print"
 description: "Convert between HEX, RGB, HSL and CMYK. Understand gamut, color profiles, why CMYK doesn't cover all RGB and how to prepare files for print."
 category: conversores
 date: 2026-09-13
+tool: color
+steps:
+  - title:
+      es: "Diseña en RGB (gamut amplio) para pantalla"
+      en: "Design in RGB (wide gamut) for screen"
+    text:
+      es: "Trabaja en sRGB (web) o Display P3 (pantallas amplias). Usa HEX/RGB/HSL intercambiablemente. Nuestro conversor HEX↔RGB↔HSL es exacto para pantalla."
+      en: "Work in sRGB (web) or Display P3 (wide displays). Use HEX/RGB/HSL interchangeably. Our HEX↔RGB↔HSL converter is exact for screen."
+  - title:
+      es: "Prepara para imprenta: convierte a CMYK con perfil"
+      en: "Prepare for print: convert to CMYK with profile"
+    text:
+      es: "Asigna perfil CMYK (FOGRA39 / ISO Coated v2 300 % / US Web Coated SWOP v2 según imprenta). Activa 'advertencia de gamut' y ajusta colores fuera de gama. Entrega PDF/X-1a o PDF/X-4 con perfil incrustado."
+      en: "Assign CMYK profile (FOGRA39 / ISO Coated v2 300 % / US Web Coated SWOP v2 per printer). Enable 'gamut warning' and adjust out-of-gamut colors. Deliver PDF/X-1a or PDF/X-4 with embedded profile."
+  - title:
+      es: "Prueba de color (soft proof / hard proof)"
+      en: "Color proof (soft proof / hard proof)"
+    text:
+      es: "Soft proof: simula en pantalla con perfil impresora + papel. Hard proof: prueba impresa en papel final (certificada ISO 12647-7). Aprueba antes de tirada."
+      en: "Soft proof: simulate on screen with printer+paper profile. Hard proof: printed proof on final paper (ISO 12647-7 certified). Approve before run."
+
 ---
 
 **HEX, RGB, HSL** are for **screen (light)**; **CMYK** is for **print (ink)**. Converting between them isn't 1:1: the **RGB gamut is wider** and saturated colors get clipped in CMYK. Here you have the **complete conversion**, **color profiles**, **why it fails** and **how to prepare files for print** without surprises.

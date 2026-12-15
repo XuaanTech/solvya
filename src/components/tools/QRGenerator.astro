@@ -1,12 +1,13 @@
 ---
 import { langText } from '../../lib/i18n';
+import { SITE } from '../../data/site';
 const es = 'es';
 ---
 <div class="tool-widget" data-widget="qr">
   <form class="tool-widget__form" data-calc-form novalidate>
     <div class="tool-widget__field">
       <label class="tool-widget__label" for="qr-texto" data-i18n="calc.qrText">{langText(es, 'calc.qrText')}</label>
-      <textarea id="qr-texto" class="tool-widget__textarea" rows="3" spellcheck="false" data-field="texto">https://solvya.pages.dev</textarea>
+      <textarea id="qr-texto" class="tool-widget__textarea" rows="3" spellcheck="false" data-field="texto">{SITE.url}</textarea>
     </div>
     <div class="tool-widget__actions">
       <button type="submit" class="btn btn--primary" data-i18n="calc.generate">{langText(es, 'calc.generate')}</button>

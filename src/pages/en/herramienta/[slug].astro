@@ -6,6 +6,7 @@ import AdSlot from '../../../components/AdSlot.astro';
 import CalculatorCard from '../../../components/CalculatorCard.astro';
 import RelatedArticles from '../../../components/RelatedArticles.astro';
 import ToolDisclaimer from '../../../components/ToolDisclaimer.astro';
+import ToolGuide from '../../../components/ToolGuide.astro';
 
 import { SITE } from '../../../data/site';
 import { langText } from '../../../lib/i18n';
@@ -114,7 +115,7 @@ const url = `${SITE.url}/en/herramienta/${tool.slug}/`;
 const appSchema = softwareAppSchema(tool, EN);
 const Widget = widgetBySlug[tool.slug];
 
-const contentModules = import.meta.glob('../../content/**/*.mdx', { eager: true });
+const contentModules = import.meta.glob('../../../content/**/*.mdx', { eager: true });
 
 const relatedTools = tools
   .filter((t) => t.category === tool.category && t.slug !== tool.slug)
@@ -181,11 +182,13 @@ for (const [filePath, mod] of Object.entries(contentModules)) {
       <p>{tool.description.en} Use it as many times as you need: it is completely free, requires no sign-up and works directly in your browser.</p>
     </section>
 
+    <ToolGuide slug={tool.slug} lang="en" />
+
     {/* ── Linked editorial article (EN MDX) ── */}
     {toolArticle.length > 0 && (
       <section class="section">
         <h2 class="section__title">{langText(EN, 'tool.about')}</h2>
-        <p>{toolArticle[0].data.description?.en}</p>
+        <p>{pick(toolArticle[0].data.description, EN)}</p>
         {toolArticle[0].data.steps && toolArticle[0].data.steps.length > 0 && (
           <>
             <h3 class="section__title">{langText(EN, 'tool.howTo')}</h3>

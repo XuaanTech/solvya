@@ -6,6 +6,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import CalculatorCard from '../../components/CalculatorCard.astro';
 import RelatedArticles from '../../components/RelatedArticles.astro';
 import ToolDisclaimer from '../../components/ToolDisclaimer.astro';
+import ToolGuide from '../../components/ToolGuide.astro';
 
 import { SITE } from '../../data/site';
 import { langText } from '../../lib/i18n';
@@ -192,11 +193,13 @@ for (const [filePath, mod] of Object.entries(contentModules)) {
       </p>
     </section>
 
+    <ToolGuide slug={tool.slug} lang="es" />
+
     {/* ── Contenido editorial vinculado (artículo MDX) ── */}
     {toolArticle.length > 0 && (
       <section class="section">
         <h2 class="section__title" data-i18n="tool.about">{langText(es, 'tool.about')}</h2>
-        <p data-lang-region="es">{toolArticle[0].data.description?.es}</p>
+        <p data-lang-region="es">{pick(toolArticle[0].data.description, es)}</p>
         {toolArticle[0].data.steps && toolArticle[0].data.steps.length > 0 && (
           <>
             <h3 class="section__title" data-i18n="tool.howTo">{langText(es, 'tool.howTo')}</h3>

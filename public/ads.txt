@@ -1,1 +1,3 @@
-google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Google AdSense — plantilla (sin publicidad activa)
+# Sustituir por la línea real solo cuando se tenga el publisher ID aprobado:
+# google.com, pub-TU_ID_REAL, DIRECT, f08c47fec0942fa0

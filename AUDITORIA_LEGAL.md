@@ -49,6 +49,8 @@
 - ❌ Auditoría **WCAG / EU Accessibility Act** formal; revisión de accesibilidad con navegador.
 - 🟡 Verificar en Cloudflare que no existan `PUBLIC_GA4_ID` ni `PUBLIC_ADSENSE_CLIENT` activos mientras la web sea de prueba.
 
+- ✅ **Hallazgo 16-12-2026 y corregido en los textos:** el HTML servido por Cloudflare Pages incluye el beacon de **Cloudflare Web Analytics** (`static.cloudflareinsights.com/beacon.min.js`), que no aparece en `dist/` local porque lo inyecta la plataforma en el edge. Es cookieless y agregado, pero estaba omitido. Ahora se declara en privacidad y en la política de cookies ES/EN, con la opción de desactivarlo en el panel de Cloudflare Pages.
+
 **Sobre los emojis:** su uso como iconos decorativos (categorías, avisos ⚠️/ℹ️, banner 🍪) es de riesgo muy bajo. Son puntos de código Unicode estándar y los dibuja el sistema del visitante; no se distribuye arte de terceros ni se usan como marca. No hay licencia que cumplir por ese uso.
 
 ---
@@ -60,7 +62,7 @@
 - **Sin AdSense real**: `SITE.adsClient = 'ca-pub-XXXX'` (o `PUBLIC_ADSENSE_CLIENT` si se setea), slots dummy `1111111111…`, `public/ads.txt` con `pub-XXXXXXXXXXXXXXXX`. **El código no carga ningún anuncio** (`loadAdSense()` bloquea `XXXX`, exige consentimiento `ads`, `AdSlot` queda vacío).
 - **Sin Google Analytics activo**: `SITE.analyticsId = PUBLIC_GA4_ID || null`. GA4 **no se carga** sin `PUBLIC_GA4_ID` + consentimiento. (No se puede verificar tu panel de Cloudflare; confirmar que no haya variables activas si es prueba.)
 - **Sin cobros, sin cuentas, sin registros, sin pagos, sin contenido generado por usuarios, sin comentarios, sin newsletter.**
-- **Sin tracking antes de consentimiento**, sin pixels ocultos, sin telemetría propia, sin `sendBeacon`, sin `sessionStorage`, sin contenido de terceros, sin `target=_blank` sin `noopener`.
+- **Sin tracking propio antes de consentimiento**, sin pixels propios, sin `sendBeacon` propio, sin `sessionStorage`, sin contenido de terceros, sin `target=_blank` sin `noopener`. **Matiz verificado el 16-12-2026:** Cloudflare Pages inyecta por su cuenta `static.cloudflareinsights.com/beacon.min.js` (Cloudflare Web Analytics, sin cookies) en el HTML servido; está declarado en privacidad y política de cookies. No depende de nuestro banner.
 - **Canonical/sitemap/robots** permiten indexar; `robots.txt` `Allow: /`, sitemap, `index, follow`. El sitio es **público e indexable**, aunque sea "de pruebas". (Ver §9.)
 
 ---
@@ -282,7 +284,7 @@
 ### 9.1 No hay "cosas raras" (verificado) ✅
 
 - Sin **dark patterns**, sin **consentimiento pre-marcado efectivo**, sin rechazo escondido, sin engaño. 
-- Sin **seguimiento encubierto**, sin pixels, sin telemetría propia, sin venta de datos, sin compartir salvo Google con consentimiento. 
+- Sin **seguimiento encubierto propio**, sin pixels propios, sin telemetría propia, sin venta de datos, sin compartir salvo Google con consentimiento. Cloudflare Web Analytics es inyectado por la plataforma y ya está **declarado** en privacidad y política de cookies (ver §0b). 
 - Sin **contenido oculto, cloaking, keyword stuffing, spam, publicidad no etiquetada, afiliación falsa**. 
 - Publicidad **etiquetada**. Sitio honesto. 
 - **Sin XSS de datos del usuario** en lo revisado (`escapeHtml` en RegexTester; sin inyección de input). *(Nit cosmético/defensa en profundidad abajo.)*

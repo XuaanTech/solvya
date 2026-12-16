@@ -27,8 +27,14 @@ const es = 'en';
       </div>
       <button type="submit" class="btn btn--primary">{langText(es, 'contact.send')}</button>
       <p class="contact-form__note">
-        The email will open with your message ready to send. We do not store any data on this site.
-        See our <a href="/en/privacy-policy/">privacy policy</a> to learn how we handle your data.
+        The email will open with your message ready to send; this site stores no copies and sends
+        your data to no server of its own. If you have no email client configured, please write
+        directly to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+      <p class="contact-form__note">
+        <strong>Privacy:</strong> we use your data only to reply to you (consent, Art. 6(1)(a) GDPR).
+        We set no retention period because we keep no copies: the message stays in your client and
+        in the mailbox you choose. See the <a href="/en/privacy-policy/">privacy policy</a>.
       </p>
     </form>
   </div>

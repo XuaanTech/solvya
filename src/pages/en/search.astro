@@ -27,7 +27,8 @@ for (const [filePath, mod] of Object.entries(allModules)) {
   let readingTimeEn = '';
   try { readingTime = readingTimeFromFile(mod.file ?? filePath, 'es'); } catch { /* ignore */ }
   try { readingTimeEn = readingTimeFromFile(mod.file ?? filePath, 'en'); } catch { /* ignore */ }
-  allArticles.push({ url: `/en/${category}/${slug}/`, data: { ...fm, readingTime, readingTimeEn, category: catDef?.name ?? { es: fm.categoryName ?? '', en: fm.categoryName ?? '' } } });
+  // ArticleCard añade el prefijo /en cuando lang="en"; la URL base no lleva idioma.
+  allArticles.push({ url: `/${category}/${slug}/`, data: { ...fm, readingTime, readingTimeEn, category: catDef?.name ?? { es: fm.categoryName ?? '', en: fm.categoryName ?? '' } } });
 }
 allArticles.sort((a, b) => String(b.data.date ?? '').localeCompare(String(a.data.date ?? '')));
 

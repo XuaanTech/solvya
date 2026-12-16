@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE } from '../../data/site';
+import { langText } from '../../lib/i18n';
+const es = 'en';
+---
+<BaseLayout title={langText(es, 'cookiePolicy.title')} description={langText(es, 'cookiePolicy.description')} lang="en">
+  <div class="page-simple container">
+    <Breadcrumbs lang="en" items={[{ label: langText(es, 'cookiePolicy.title') }]} />
+
+    <h1 class="page-title">{langText(es, 'cookiePolicy.title')}</h1>
+
+    <div class="prose">
+      <p class="lead">This policy explains what Solvya stores in your browser, why, and how you can change your choice.</p>
+
+      <h2>1. Strictly necessary storage</h2>
+      <p>The site stores two preferences in <code>localStorage</code>: the <strong>visual theme</strong> (light/dark) and your <strong>consent choice</strong>. They are necessary to remember your preferences and do not require consent. They are never sent to any server.</p>
+
+      <h2>2. Analytics cookies (Google Analytics)</h2>
+      <p>There is <strong>no active analytics</strong> today. If enabled in the future, Google Analytics would load only after your explicit consent, with an anonymised IP address. Its cookies (<code>_ga</code>, <code>_gid</code>, <code>_gat</code>) may last up to 14 months or until you withdraw consent.</p>
+
+      <h2>3. Advertising cookies (Google AdSense)</h2>
+      <p><strong>No advertising is displayed</strong> on Solvya today. If enabled in the future, AdSense would load only with your explicit consent and may set cookies such as <code>_gads</code> or <code>IDE</code>, with durations varying by cookie type.</p>
+
+      <h2>4. Accept, reject or withdraw</h2>
+      <p>On your first visit a banner offers <strong>Accept all</strong>, <strong>Reject all</strong> and <strong>Customise</strong>. You can change your decision at any time via <strong>Cookie settings</strong> in the footer. Rejecting is as easy as accepting. By default, everything non-essential is denied.</p>
+
+      <h2>5. Browser controls</h2>
+      <p>You can also delete or block local storage and cookies in your browser settings. If you clear this site's data, your theme and consent preferences will be lost.</p>
+
+      <h2>6. More information and contact</h2>
+      <p>See the <a href="/en/privacy-policy/">privacy policy</a> for controllers, transfers and your rights, and the <a href="/en/disclaimer/">legal disclaimer</a> for the site's terms. For any question, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+      <p>Last revision: 15 December 2026.</p>
+    </div>
+  </div>
+</BaseLayout>

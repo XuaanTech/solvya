@@ -1,0 +1,20 @@
+Solvya — All rights reserved
+
+Copyright (c) 2026 Solvya (project).
+
+The original code, texts, design, logos and other content created for this
+repository are protected by copyright. No permission to copy, modify,
+distribute or commercially exploit them is granted, except where the website
+expressly allows it (for example, sharing articles citing the source) or where
+applicable law provides otherwise.
+
+Third-party dependencies listed in package.json and package-lock.json remain
+under their own respective licenses. The emoji characters used as icons are
+Unicode standard code points and are rendered by the visitor's operating
+system; no third-party emoji artwork is bundled with this project.
+
+This file does not grant any right over Google, Cloudflare, Unicode or any
+other third-party trademark, service or work.
+
+If the project is released under an open-source license in the future, this
+file will be replaced with that license.

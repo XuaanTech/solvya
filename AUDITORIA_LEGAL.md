@@ -3,7 +3,7 @@
 > **Documento generado por IA tras una revisión técnica del código. NO es asesoramiento legal.**
 > **No soy abogado.** Este informe separa **hechos verificados en el código** de **riesgos/huecos**, pero la confirmación de cumplimiento requiere revisión por un profesional legal cualificado.
 >
-> **Fecha del análisis:** 3 de diciembre de 2026 · **Web:** Solvya (Astro 7 + Cloudflare Pages, sitio estático sin backend)
+> **Fecha del análisis:** 3 de diciembre de 2026 · **Actualizado:** 16 de diciembre de 2026 (ver §0b) · **Web:** Solvya (Astro 7 + Cloudflare Pages, sitio estático sin backend)
 > **URL de prueba:** `https://solvya.pages.dev` (dominio `.pages.dev`, proyecto personal sin ánimo de lucro, sin AdSense real, sin vínculos contractuales con usuarios, **no hay por ahora problema legal demostrable**, pero esto **no** equivale a "imposible demandar").
 >
 > **Marcadores:** ✅ implementado y verificado · 🟡 implementado parcial / con matices · ❌ pendiente / no implementado · 💡 recomendación (no obligación automática).
@@ -16,14 +16,47 @@
 - Ya existe base seria de cumplimiento: **RGPD**, **cookies/ePrivacy**, **LSSI-CE**, **aviso legal**, **términos**, **disclaimers**, **no asesoramiento profesional**, **no garantía de exactitud**, **propiedad intelectual**, **contacto**, **transparencia**.
 - **Lo más importante que falta** (no urgente hoy, crítico antes de comercializar): **identificación legal completa** (nombre, domicilio, NIF/CIF, email), **decidir no-lucro vs comercial**, **alinear aviso legal + privacidad + AdSense**, y **activar AdSense bien** (IDs reales + `ads.txt` + revisión de políticas + contenido YMYL + LSSI comercial + RGPD).
 - **No es culpa del código**; son **decisiones/contenido legal** que requieren **datos tuyos reales** + **abogado**. No inventaré nombre/CIF/domicilio ni contenido legal.
-- Detectado adicionalmente **no legal pero de corrección**: **producción desactualizada** respecto al código local (15 URLs → 404 + índice de búsqueda roto), claves duplicadas, `pdfkit` sin usar, etc. (ver §11).
+- **Estado del despliegue (15-12-2026):** producción alineada con el build local (196 URLs, sitemap y buscador verificados) y cambios publicados en GitHub. Ya no hay desfase de 15 URLs.
+
+---
+
+## 0b. Actualización 15 de diciembre de 2026 (correcciones aplicadas)
+
+> Esta sección tiene prioridad sobre las observaciones antiguas de este documento cuando entren en conflicto. Los cambios son técnicos y editoriales; **no sustituyen la revisión de un abogado**.
+
+**Corregido y verificado:**
+
+- ✅ Privacidad ES/EN ya no afirma que GA4/AdSense están activos: indica que hoy están inactivos y que solo se cargarían con consentimiento e identificador real.
+- ✅ Privacidad ES/EN: «tres preferencias» → **dos** (tema y consentimiento); se eliminó la referencia a `idioma` como dato almacenado.
+- ✅ `about.astro`: «equipo independiente» → «proyecto personal y sin ánimo de lucro», coherente con aviso legal y privacidad.
+- ✅ Banner de cookies: **sin atributo `checked` inicial**; el estado real lo aplica JS (denegado por defecto).
+- ✅ Añadida **política de cookies separada** (`/cookie-policy/` y `/en/cookie-policy/`), enlazada desde el pie y desde el banner.
+- ✅ Formulario de contacto ES/EN: añadida finalidad, base jurídica, conservación destinatario y aviso de que `mailto:` requiere cliente de correo.
+- ✅ Términos ES/EN: añadidos **ley aplicable y jurisdicción**, cláusula **«tal cual / sin garantías»** y **severabilidad**.
+- ✅ Privacidad ES/EN: añadido **Cloudflare** como proveedor de hosting/CDN con enlace a su política y DPA, además de Google.
+- ✅ `LICENSE` propio: **todos los derechos reservados** para el contenido original; dependencias bajo sus licencias. Aclara que los emojis son puntos Unicode renderizados por el sistema del visitante, no arte incluido.
+- ✅ **Sin publicidad falsa**: `AdSlot` solo genera `<ins adsbygoogle>` con client y slot reales; `ads.txt` es plantilla comentada. GA/AdSense siguen inactivos.
+- ✅ Divisas: la interfaz muestra **fecha de actualización** y la nota de tasas orientativas ahora advierte expresamente **no usarlas para operaciones bancarias reales**.
+- ✅ Inflación: nota visible de que las tasas predefinidas son **medias de referencia** de organismos públicos, no datos oficiales año por año, y que el resultado no sirve para decisiones financieras/fiscales.
+- ✅ Erratas de contenido financiero corregidas; fechas de revisión (`updated`) añadidas a los 18 artículos de salud/finanzas.
+
+**Sigue pendiente (requiere tus datos o profesional, NO inventado):**
+
+- ❌ **Identificación legal completa** (nombre/titular, domicilio, NIF/CIF, email de contacto legal). El sitio sigue siendo un proyecto personal sin ánimo de lucro; **antes de activar AdSense o cualquier actividad comercial** hay que publicarla (art. 10 LSSI) y actualizar aviso legal + privacidad.
+- ❌ **Decisión formal no-lucro vs comercial** y revisión por abogado de todos los textos.
+- ❌ **DPA** de Cloudflare y Google; verificar transferencias internacionales.
+- ❌ Revisión de exactitud YMYL por profesional sanitario y asesor fiscal (IVA 2026, salud, préstamos, inflación).
+- ❌ Auditoría **WCAG / EU Accessibility Act** formal; revisión de accesibilidad con navegador.
+- 🟡 Verificar en Cloudflare que no existan `PUBLIC_GA4_ID` ni `PUBLIC_ADSENSE_CLIENT` activos mientras la web sea de prueba.
+
+**Sobre los emojis:** su uso como iconos decorativos (categorías, avisos ⚠️/ℹ️, banner 🍪) es de riesgo muy bajo. Son puntos de código Unicode estándar y los dibuja el sistema del visitante; no se distribuye arte de terceros ni se usan como marca. No hay licencia que cumplir por ese uso.
 
 ---
 
 ## 1. Contexto actual verificado
 
 - **Tecnología:** Astro 7, salida estática, `dist/`, **sin backend propio**, **sin base de datos**, **sin servidor de aplicaciones**, **sin API propia**. Hosting **Cloudflare Pages**.
-- **Proyecto personal sin ánimo de lucro** (así lo declara el sitio en aviso legal y privacidad). Conflicto menor interno: `about.astro` dice "**equipo independiente**". 
+- **Proyecto personal sin ánimo de lucro**, declarado de forma coherente en aviso legal, privacidad y `about.astro` (corregido el 15-12-2026). 
 - **Sin AdSense real**: `SITE.adsClient = 'ca-pub-XXXX'` (o `PUBLIC_ADSENSE_CLIENT` si se setea), slots dummy `1111111111…`, `public/ads.txt` con `pub-XXXXXXXXXXXXXXXX`. **El código no carga ningún anuncio** (`loadAdSense()` bloquea `XXXX`, exige consentimiento `ads`, `AdSlot` queda vacío).
 - **Sin Google Analytics activo**: `SITE.analyticsId = PUBLIC_GA4_ID || null`. GA4 **no se carga** sin `PUBLIC_GA4_ID` + consentimiento. (No se puede verificar tu panel de Cloudflare; confirmar que no haya variables activas si es prueba.)
 - **Sin cobros, sin cuentas, sin registros, sin pagos, sin contenido generado por usuarios, sin comentarios, sin newsletter.**
@@ -52,7 +85,7 @@
 | Minimización / procesamiento local | ✅ | Herramientas 100 % en navegador; sin envío de cifras |
 | **No** se recopilan datos de salud/financieros | ✅ | Las cifras no salen del navegador; sin registros |
 | Conservación | ✅ | Preferencias hasta borrar; GA `_ga` hasta 14 meses (o revocar); AdSense variable; contacto → tu correo |
-| Destinatarios | 🟡 | Lista **Google**; **no lista Cloudflare** (hosting/procesador) |
+| Destinatarios | ✅ | Lista **Google** y **Cloudflare** (hosting/CDN), con enlaces a sus políticas |
 | Transferencias internacionales | ✅ | Google EE. UU. con **Data Privacy Framework UE–EE. UU.** + **cláusulas contractuales tipo**; enlaza políticas Google |
 | Derechos del interesado | ✅ | Acceso, rectificación, supresión, oposición, limitación, portabilidad |
 | Reclamación ante autoridad | 🟡 | **AEPD** (ES); la versión EN también cita AEPD; recomendar autoridad del país del usuario |
@@ -64,11 +97,11 @@
 ### 2.2 Pendiente ❌ / 🟡
 
 - **Identificación completa del responsable** (nombre completo, domicilio, NIF/CIF, email). El propio sitio lo promete antes de comercial. **RGPD + LSSI lo exigen cuando apliquen.**
-- **Cloudflare como encargado**: hosting/CDN procesa IPs/logs de conexión. Listar en privacidad + tener su **DPA**. (Cloudflare tiene DPA estándar; **no verificado**.)
+- ~~**Cloudflare como encargado**: no listado~~ → **corregido**: privacidad ES/EN lista Cloudflare como proveedor de hosting/CDN y enlaza su política. Sigue pendiente verificar/adjuntar su **DPA** (estándar del proveedor).
 - **Google como encargado**: confirmar **contrato de tratamiento** con Google (Analytics/AdSense) al activarlos; revisar restricciones AdSense.
 - **Formulario de contacto**: añadir **finalidad + conservación** de los mensajes; nota de privacidad **en el propio formulario**; considerar **email institucional** en vez de Gmail personal; confirmar fiabilidad `mailto`.
-- **Precisión interna**: privacidad dice **"tres preferencias"** (incl. idioma); **realmente se guardan 2** (`theme`, `solvya-cookie-consent`); `solvya-lang` **no se escribe** (`initLang()` no se llama). Corregir texto **o** llamar `initLang()`.
-- **Privacidad dice AdSense activo** ("mostramos anuncios…") mientras **no se sirve ningún anuncio**. Alinear con realidad. (Ver §4.)
+- ~~**Precisión interna**: "tres preferencias"~~ → **corregido**: la privacidad indica ahora **dos** (tema y consentimiento). El código inerte `solvya-lang` no se escribe.
+- ~~**Privacidad dice AdSense activo**~~ → **corregido**: la privacidad indica que GA4 y AdSense están inactivos hoy y solo se cargarían con consentimiento e identificador real.
 - **Reclamación**: autoridad de control del país del usuario (no solo AEPD).
 - **No se verifica** contrato de tratamiento con Cloudflare ni aceptación de términos de Google al activar tracking.
 
@@ -87,10 +120,10 @@
 | **Revocar** | ✅ | Pie "Ajustes de cookies" → `openCookieSettings`; reabre modal; revertir consentimiento |
 | **Por defecto denied** | ✅ | Consent Mode v2 `*_denied`; `ads_data_redaction`, `url_passthrough`; `adsbygoogle` stub sin consentimiento ads |
 | **Nada no esencial antes de consentir** | ✅ | `loadGA`/`loadAdSense` solo tras consentimiento + IDs reales |
-| Consentimiento **no pre-marcado** | 🟡 | Funcionalmente no lo es (`openModal()` resetea `checked` a estado real, por defecto `false`; sin JS no se carga tracking), **pero el HTML renderiza `checked`** en `cc-analytics`/`cc-ads`. **Nit:** quitar atributo `checked`. |
+| Consentimiento **no pre-marcado** | ✅ | **Corregido**: no hay `checked` inicial en el HTML; `openModal()` aplica el estado real (denegado por defecto) y sin JS no se carga tracking. |
 | Rechazar igual de fácil que aceptar | ✅ | Botones equivalentes |
 | Transparencia + enlace privacidad | ✅ | Describe categorías + enlace |
-| Política de cookies | 🟡 | Dentro de privacidad + banner; **no hay página separada de cookies** |
+| Política de cookies | ✅ | Página separada `/cookie-policy/` + `/en/cookie-policy/`, enlazada desde el pie y el banner; además del resumen en privacidad |
 | Almacenamiento estrictamente necesario | ✅ | `theme`, `solvya-cookie-consent`, `solvya-lang`(inerte); **no se envía**; no requiere consentimiento |
 | `_ga*` limpiadas al revocar | ✅ | `removeTracking()` |
 | `anonymize_ip` (GA4) | ✅ | `anonymize_ip: true` |
@@ -105,8 +138,8 @@
 
 ### 3.3 Pendiente ❌ / 🟡
 
-- Quitar atributo `checked` inicial (nit de cumplimiento estricto). 
-- Página de **política de cookies** separada (muchas guías ES; no estrictamente obligatorio si la política de privacidad + banner son completos).
+- ~~Quitar atributo `checked` inicial~~ → **corregido**.
+- ~~Página de **política de cookies** separada~~ → **corregida** (`/cookie-policy/` y `/en/cookie-policy/`).
 - Precisar lista exacta de almacenamiento (**2** vs "3"). 
 - Revisión final contra **guías AEPD de cookies** + **Consent Mode v2** al activar GA4/AdSense.
 - Confirmar que `PUBLIC_GA4_ID` / `PUBLIC_ADSENSE_CLIENT` **no** estén seteadas en Cloudflare si es prueba.
@@ -118,7 +151,7 @@
 ### 4.1 Estado hoy ✅ / 🟡
 
 - **AdSense NO está activo**: `ca-pub-XXXX`, slots dummy, `ads.txt` placeholder, no se inyecta script, `<ins>` vacío. **No se sirve publicidad** → **no hay aún obligaciones AdSense ni publicidad comercial.**
-- **`AdSlot.astro`**: anuncio **etiquetado** "Publicidad / Advertisement"; `data-ad-client`/`data-ad-slot`; `<noscript>`.
+- **`AdSlot.astro`** (actualizado 15-12-2026): espacio **inerte** sin anuncio real; solo genera `<ins adsbygoogle>` si existen client y slot reales. No se sirve publicidad etiquetada de prueba.
 - **`public/ads.txt`** presente (placeholder).
 - **GA4** preparado con Consent Mode v2 + `anonymize_ip`; inactivo sin ID + consentimiento.
 - **Consentimiento de publicidad separado** (`ads`) + `ad_user_data` + `ad_personalization`; `ads_data_redaction`.
@@ -136,7 +169,7 @@
 6. **Consent Mode v2** correcto (ya hay estructura) + `ads.txt`.
 7. **LSSI-CE comercial**: AdSense → **actividad comercial** → **identificación completa art. 10** + revisar aviso.
 8. **RGPD**: Google encargado + transferencias + consentimiento `ads` + privacidad actualizada; **no** tracking sin consentimiento.
-9. **Alinear texto**: aviso ("no comercial") vs privacidad ("mostramos AdSense") vs realidad. 
+9. ~~**Alinear texto**: aviso ("no comercial") vs privacidad ("mostramos AdSense")~~ → **corregido** (privacidad dice que hoy está inactivo y que se activaría solo con consentimiento). 
 10. Revisar **ePrivacy** para publicidad + conservación de cookies AdSense.
 
 ---
@@ -158,8 +191,8 @@
 
 - **Identificación completa** si hay **actividad comercial/onerosa** (incl. **AdSense**): nombre, domicilio, NIF/CIF, email; y sociedad si la hubiera. *(Cumplir antes de activar.)*
 - **Decidir y unificar** "sin ánimo de lucro/no comercial" vs "preparado para publicidad AdSense". 
-- **Ley aplicable / jurisdicción** en términos. 
-- **Política de cookies** separada (opcional).
+- ~~**Ley aplicable / jurisdicción** en términos~~ → **añadido** (con «tal cual / sin garantías» y severabilidad; confirmar con abogado).
+- ~~**Política de cookies** separada~~ → **añadida**.
 - Verificación de **propiedad intelectual** de todo contenido. 
 - **RSS/contenido reutilizado**: tu RSS no es restricción; no se sabe qué hagan terceros. 
 - Email personal Gmail como contacto legal → considerar institucional. 
@@ -178,7 +211,7 @@
 - **General** + **`articleDisclaimer`** por artículo + `ArticleDisclaimer`.
 - **No garantía de exactitud**; puede haber errores/omisiones; tasas/fórmulas/estándares pueden cambiar; verificar con profesional. (`disclaimer.astro` §2-4; aviso `articleDisclaimer`.)
 - **No responsabilidad** por decisiones basadas en resultados. 
-- **Sin garantía de exactitud + sin responsabilidad** (secciones 2-4 del aviso legal) + `resultados orientativos`. No hay cláusula explícita de "servicio tal cual / puede interrumpirse"; por eso en §6.2 se recomienda reforzar.
+- **Sin garantía de exactitud + sin responsabilidad** (secciones 2-4 del aviso legal) + `resultados orientativos`. La cláusula «tal cual / sin garantías y sin garantía de disponibilidad» se añadió a los términos el 15-12-2026 (sección 8).
 - **Contenido educativo/divulgativo** + fuentes públicas (OMS, ISO, NIST, ECB, INE, BCE, BLS, ONS…). 
 - **Salud**: fórmulas estándar (OMS IMC, Mifflin-St Jeor, Karvonen, Naegele…) + disclaimers; **embarazo/ovulación** no son diagnóstico; **no reemplaza ginecólogo**.
 - **Finanzas**: orientativo; no recomendación; **IVA España** marcado; **"no asesoramiento fiscal"** vía disclaimer general; hipoteca sin comisiones/seguros especificado; interés simple/compuesto notas.
@@ -195,7 +228,7 @@
   - **Inflación** (INE/BCE/BLS/ONS): verificar **origen + fecha** de datos + metodología. 
   - **"Tasas de referencia orientativas"** + disclaimer; añadir **no usar para transacciones**. 
 - **`about.astro`**: dice fuentes OMS/ISO/NIST y "verificable"; confirmar que todo dato tenga fuente/fecha. 
-- **Términos**: `resultados orientativos` + remite a aviso; reforzar **"tal cual / sin garantías"** + no garantía de disponibilidad. 
+- ~~**Términos**: reforzar "tal cual / sin garantías"~~ → **añadido** (sección 8). 
 - **Propiedad intelectual del output generado** (QR, barcode, hashes, conversiones, JWT…): normalmente output no es contenido protegido de la web; **input del usuario** no se toca; el usuario responde de su input (esp. contraseñas/JWT/datos sensibles; aunque nada sale del navegador). 
 - **Datos sensibles**: aunque se procesan localmente, conviene advertir no introducir datos sensibles (salud, etc.) en herramientas online; **todo local** mitiga. 
 - **Accesibilidad** no es contenido legal pero relacionada; ver §9. 
@@ -217,7 +250,7 @@
 
 ### 7.2 Pendiente 🟡
 
-- Revisar **licencia del propio proyecto** (no se ha añadido `LICENSE`); "código protegido" + "OSS bajo sus licencias" es ambiguo. 
+- ~~Revisar **licencia del propio proyecto**~~ → **añadido `LICENSE`** (todos los derechos reservados; dependencias bajo sus licencias). 
 - Revisar **licencia de imágenes/iconos/emoji** si en el futuro se añaden recursos externos. 
 - Confirmar fuente de **contenido factual** (IVA, salud…). 
 - Posible cláusula anti-scraping (ya hay "no bots que sobrecarguen" en términos). 
@@ -263,7 +296,7 @@
 - **Nit (no fuga, no legal):** `search.astro` inserta datos **propios** del índice en `innerHTML` sin escapar (datos de confianza; recomendable escapar). 
 - **Nit (cosmético):** `RegexTester` resalta con `escapeHtml` y luego indexa sobre string no escapado → resaltado puede descuadrarse; no es fuga. 
 - **`pdfkit` sin uso**; claves duplicadas `units`/`calculate` en `site.js`. 
-- **Procesador hosting** Cloudflare no listado (ver §2). 
+- ~~**Procesador hosting** Cloudflare no listado~~ → **listado** en privacidad ES/EN (ver §2); DPA por verificar. 
 
 ### 9.3 Accesibilidad (EU Accessibility Act / WCAG) 🟡
 
@@ -271,7 +304,7 @@
 
 ### 9.4 Despliegue (no legal, pero "todo correcto") 🟡 / ❌
 
-- **Producción desactualizada** vs tu `dist/` local: **181 vs196 URLs**, faltan **15** (herramienta `descuento`, artículos `como-calcular-descuento-porcentaje`, `guia-iva-espana-2026`, `guia-interes-compuesto`, `cuanta-agua`, **5 EN salud**…), **buscador desplegado enlaza 5 URLs EN que dan404**. **Redesplegar.**
+- ~~**Producción desactualizada**~~ → **corregido**: sitemap publicado con 196 URLs, canonical/hreflang y buscador verificados; cambios publicados en GitHub el 15-12-2026.
 - `.pages.dev` test vs **dominio propio**; `canonical`/sitemap vs dominio final; **301** si migras; **Google Search Console** (`google934a8f7ee2c73c9a.html` ya). **No es ilegal**, pero afecta corrección. 
 - `trailingSlash` consistente. 
 
@@ -281,20 +314,20 @@
 
 > Distingue **A) técnico seguro** (no toca texto legal; no rompe; no inventa datos) de **B) legal** (requiere tus datos + abogado).
 
-### A) Técnico seguro (no es asesoramiento legal)
-1. **Redesplegar** build local → corregir 15 URLs404 + buscador roto. 
-2. Quitar atributo `checked` inicial en modal de cookies. 
-3. Corregir privacidad **"tres"→"dos"** preferencias **o** llamar `initLang()`. 
-4. Unificar **"proyecto personal sin ánimo de lucro"** vs **"equipo independiente"**. 
-5. Alinear aviso legal vs privacidad vs **AdSense** realidad (aún no activo). 
-6. Listar **Cloudflare** (hosting/encargado) + Google en privacidad; enlazar DPAs. 
-7. **`ads.txt`/IDs reales** + `adsClient` vs doc `adClient`; placeholder → real (cuando aplique). 
-8. Escapar `search.astro`; revisar resaltado `RegexTester`. 
-9. `LICENSE` propio; quitar `pdfkit`; claves duplicadas `site.js`. 
-10. Mostrar **fuente + fecha** en divisas/inflación; nota "orientativo, no para transacciones"; actualizar `LAST_UPDATED`. 
-11. Nota en formulario de contacto (finalidad + privacidad + conservación). 
-12. Página **Política de Cookies** separada (opcional). 
-13. Verificar no hay `PUBLIC_GA4_ID`/`PUBLIC_ADSENSE_CLIENT` activos en Cloudflare (prueba). 
+### A) Técnico seguro — estado 16-12-2026 (no es asesoramiento legal)
+1. ✅ **Redesplegar y verificar**: 196 URLs, sitemap y buscador correctos; cambios en GitHub.
+2. ✅ Atributo `checked` inicial eliminado del modal de cookies.
+3. ✅ Privacidad corregida: **dos** preferencias, sin referencia a `idioma` almacenado.
+4. ✅ «Proyecto personal sin ánimo de lucro» uniforme en aviso, privacidad y about.
+5. ✅ Aviso legal / privacidad / AdSense alineados: hoy **inactivo** y solo con consentimiento.
+6. ✅ Cloudflare y Google listados en privacidad. 🟡 Quedan los **DPA** por verificar.
+7. 🟡 `ads.txt`/slots: plantilla **inerte** hasta que se active AdSense (no tocar ahora).
+8. ✅ `search.astro` escapa los resultados; `RegexTester` usa `escapeHtml`.
+9. ✅ `LICENSE` propio añadido (todos los derechos reservados).
+10. ✅ Divisas: fecha visible y nota «no para operaciones bancarias reales». Inflación: nota de tasas de referencia.
+11. ✅ Nota en el formulario de contacto (finalidad, base, conservación y destinatario).
+12. ✅ Política de cookies separada y enlazada.
+13. 🟡 Verificar en Cloudflare que no haya `PUBLIC_GA4_ID`/`PUBLIC_ADSENSE_CLIENT` activos.
 
 ### B) Legal (revisión profesional; necesitas tus datos)
 1. **Identificación legal completa** + NIF/CIF + domicilio + email. 
@@ -304,8 +337,8 @@
 5. **Asesor fiscal** revise **IVA/España 2026** y contenido financiero. 
 6. **Profesional sanitario** revise contenido sanitario + disclaimers. 
 7. **DPAs**: Cloudflare + Google; transferencias internacionales. 
-8. **Términos**: ley aplicable + jurisdicción + "tal cual/sin garantías" + severabilidad. 
-9. Contacto institucional + retención + nota en formulario. 
+8. ✅ **Términos** con ley aplicable + jurisdicción + «tal cual/sin garantías» + severabilidad. **Confirmar con abogado** la elección de ley española.
+9. 🟡 Contacto: nota y retención ya documentadas; sigue pendiente valorar **email institucional** frente a Gmail personal.
 10. **Accesibilidad** formal si sales de prueba. 
 11. Reevaluar **producción pública/indexable** vs prueba (`noindex`, robots, auth). 
 
@@ -350,7 +383,7 @@
 - `public/robots.txt`, sitemap, canonical, hreflang ✅
 - `google934a8f7ee2c73c9a.html` (Search Console) ✅
 - `disclaimer` `role="note"`, disclaimers herramienta/artículo ✅
-- **No** `LICENSE` propio 🟡
+- `LICENSE` propio ✅ (todos los derechos reservados)
 - **No** Política de Cookies separada 🟡
 - **No** identificación legal completa ❌
 
@@ -362,7 +395,7 @@
 - `anonymize_ip`. 
 - Revoke + limpiar `_ga*`. 
 - Nada no esencial antes de decidir. 
-- Nit: `checked` inicial en modal (reset por JS). 
+- ~~Nit: `checked` inicial en modal~~ → **corregido** (sin atributo inicial; estado aplicado por JS). 
 
 ### 11.6 Corrección (no legal)
 

@@ -86,6 +86,10 @@ export const I18N = {
     disclaimer: { title: 'Aviso legal', text: 'La información de este sitio es solo educativa y orientativa.' },
     terms: { title: 'Términos de uso', description: 'Condiciones de uso de Solvya: herramientas gratuitas, uso responsable y limitación de responsabilidad.' },
     privacy: { title: 'Política de privacidad' },
+    cookiePolicy: {
+      title: 'Política de cookies',
+      description: 'Cómo usa Solvya el almacenamiento local y las cookies: finalidad, categorías, consentimiento y revocación.',
+    },
     cookie: {
       title: '🍪 Cookies y privacidad',
       desc: 'Usamos cookies para contenido, análisis y publicidad. Puedes aceptar todas, rechazarlas o personalizar tu elección.',
@@ -171,7 +175,7 @@ export const I18N = {
       format: 'Formato',
       convert: 'Convertir',
       amount: 'Monto',
-      rateNote: 'Tasas de referencia orientativas.',
+      rateNote: 'Tasas de referencia orientativas: no las uses para operaciones bancarias reales; consulta el tipo de tu entidad.',
       unitHint: 'Acepta decimales con punto o coma (ej. 1,5).',
       storageHint: 'KB/MB/GB usan base 1000 (decimal); KiB/MiB/GiB usan base 1024 (binario).',
       invalidAmount: 'Introduce un monto mayor que cero.',
@@ -747,6 +751,10 @@ export const I18N = {
     disclaimer: { title: 'Legal disclaimer', text: 'The information on this site is educational and informational only.' },
     terms: { title: 'Terms of use', description: 'Terms of use for Solvya: free tools, responsible use and limitation of liability.' },
     privacy: { title: 'Privacy policy' },
+    cookiePolicy: {
+      title: 'Cookie policy',
+      description: 'How Solvya uses local storage and cookies: purposes, categories, consent and withdrawal.',
+    },
     cookie: {
       title: '🍪 Cookies & Privacy',
       desc: 'We use cookies for content, analytics and advertising. You can accept all, reject all, or customise your choice.',
@@ -832,7 +840,7 @@ export const I18N = {
       format: 'Format',
       convert: 'Convert',
       amount: 'Amount',
-      rateNote: 'Reference rates, indicative only.',
+      rateNote: 'Indicative reference rates: do not use them for real banking transactions; check your institution\'s rate.',
       unitHint: 'Accepts decimals with dot or comma (e.g. 1.5).',
       storageHint: 'KB/MB/GB use base 1000 (decimal); KiB/MiB/GiB use base 1024 (binary).',
       invalidAmount: 'Enter an amount greater than zero.',

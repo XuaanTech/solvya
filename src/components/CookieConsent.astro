@@ -6,6 +6,7 @@ interface Props {
 }
 const { lang = 'es' } = Astro.props;
 const privacyPath = lang === 'en' ? '/en/privacy-policy/' : '/privacy-policy/';
+const cookiePath = lang === 'en' ? '/en/cookie-policy/' : '/cookie-policy/';
 ---
 
 <!-- Cookie Consent Banner -->
@@ -18,7 +19,7 @@ const privacyPath = lang === 'en' ? '/en/privacy-policy/' : '/privacy-policy/';
       </p>
       <p class="cc-banner__desc cc-banner__desc--policy">
         <span data-i18n="cookie.policy">Consulta nuestra</span>
-        <a href={privacyPath} data-i18n="cookie.policyLink">política de privacidad</a>.
+        <a href={privacyPath} data-i18n="cookie.policyLink">política de privacidad</a> y la <a href={cookiePath} data-i18n="cookiePolicy.title">política de cookies</a>.
       </p>
     </div>
     <div class="cc-banner__actions">
@@ -76,7 +77,7 @@ const privacyPath = lang === 'en' ? '/en/privacy-policy/' : '/privacy-policy/';
 
       <p class="cc-modal__policy">
         <span data-i18n="cookie.policy">Consulta nuestra</span>
-        <a href={privacyPath} data-i18n="cookie.policyLink">política de privacidad</a>.
+        <a href={privacyPath} data-i18n="cookie.policyLink">política de privacidad</a> y la <a href={cookiePath} data-i18n="cookiePolicy.title">política de cookies</a>.
       </p>
     </div>
     <div class="cc-modal__footer">

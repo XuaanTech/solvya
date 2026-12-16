@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../data/site';
+import { langText } from '../lib/i18n';
+const es = 'es';
+---
+<BaseLayout title={langText(es, 'cookiePolicy.title')} description={langText(es, 'cookiePolicy.description')}>
+  <div class="page-simple container">
+    <Breadcrumbs items={[{ label: langText(es, 'cookiePolicy.title') }]} />
+
+    <h1 class="page-title">{langText(es, 'cookiePolicy.title')}</h1>
+
+    <div class="prose">
+      <p class="lead">Esta política explica qué datos guarda Solvya en tu navegador, para qué y cómo puedes cambiar tu elección.</p>
+
+      <h2>1. Almacenamiento estrictamente necesario</h2>
+      <p>El sitio guarda dos preferencias en <code>localStorage</code>: el <strong>tema visual</strong> (claro/oscuro) y tu <strong>elección de consentimiento</strong>. Son necesarias para recordar tus preferencias y no requieren consentimiento. No se envían a ningún servidor.</p>
+
+      <h2>2. Cookies de análisis (Google Analytics)</h2>
+      <p>Hoy <strong>no hay analítica activa</strong>. Si en el futuro se activa, Google Analytics solo se cargaría tras tu consentimiento expreso, con la IP anonimizada. Sus cookies (<code>_ga</code>, <code>_gid</code>, <code>_gat</code>) pueden conservarse hasta 14 meses o hasta que revokes el consentimiento.</p>
+
+      <h2>3. Cookies de publicidad (Google AdSense)</h2>
+      <p>Hoy <strong>no se muestra publicidad</strong> en Solvya. Si en el futuro se activa, AdSense solo se cargaría con tu consentimiento expreso y podría instalar cookies como <code>_gads</code> o <code>IDE</code>, con una duración variable según el tipo.</p>
+
+      <h2>4. Cómo aceptar, rechazar o revocar</h2>
+      <p>En tu primera visita aparece un banner con <strong>Aceptar todas</strong>, <strong>Rechazar todas</strong> y <strong>Personalizar</strong>. Puedes cambiar tu decisión cuando quieras pulsando <strong>Ajustes de cookies</strong> en el pie de página. Rechazar es tan fácil como aceptar. Por defecto, todo lo no esencial está denegado.</p>
+
+      <h2>5. Control desde el navegador</h2>
+      <p>También puedes borrar o bloquear el almacenamiento local y las cookies desde la configuración de tu navegador. Si borras los datos del sitio, se perderán tus preferencias de tema y consentimiento.</p>
+
+      <h2>6. Más información y contacto</h2>
+      <p>Consulta la <a href="/privacy-policy/">política de privacidad</a> para conocer los responsables, las transferencias y tus derechos, y el <a href="/disclaimer/">aviso legal</a> para las condiciones del sitio. Para cualquier duda, escríbenos a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+      <p>Última revisión: 15 de diciembre de 2026.</p>
+    </div>
+  </div>
+</BaseLayout>

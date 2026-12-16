@@ -27,9 +27,14 @@ const es = 'es';
       </div>
       <button type="submit" class="btn btn--primary" data-i18n="contact.send">{langText(es, 'contact.send')}</button>
       <p class="contact-form__note">
-        El correo se abrirá con tu mensaje listo para enviar. No almacenamos ningún dato en este sitio.
-        Consulta nuestra <a href="/privacy-policy/">política de privacidad</a> para saber cómo
-        tratamos tus datos.
+        El correo se abrirá con tu mensaje listo para enviar; este sitio no almacena copias ni
+        transmite tus datos a un servidor propio. Si no tienes un cliente de correo configurado,
+        escríbenos directamente a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+      <p class="contact-form__note">
+        <strong>Privacidad:</strong> usamos tus datos solo para responderte (consentimiento, art. 6.1.a RGPD).
+        No fijamos plazo de conservación porque no guardamos copias: el mensaje queda en tu cliente
+        y en el buzón que elijas. Consulta la <a href="/privacy-policy/">política de privacidad</a>.
       </p>
     </form>
   </div>

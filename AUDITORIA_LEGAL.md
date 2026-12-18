@@ -386,8 +386,8 @@
 - `google934a8f7ee2c73c9a.html` (Search Console) ✅
 - `disclaimer` `role="note"`, disclaimers herramienta/artículo ✅
 - `LICENSE` propio ✅ (todos los derechos reservados)
-- **No** Política de Cookies separada 🟡
-- **No** identificación legal completa ❌
+- ✅ Política de Cookies separada (`/cookie-policy/` y `/en/cookie-policy/`)
+- **No** identificación legal completa ❌ (pendiente: requiere datos reales del titular + abogado)
 
 ### 11.5 Tracking / consent
 
